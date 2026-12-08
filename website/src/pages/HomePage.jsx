@@ -6,11 +6,13 @@ import Outcomes from '../components/Outcomes.jsx'
 import Communities from '../components/Communities.jsx'
 import ResourcePreview from '../components/ResourcePreview.jsx'
 import InterestSection from '../components/InterestSection.jsx'
+import CoopPaths from '../components/CoopPaths.jsx'
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <CoopPaths />
       <LabIntro />
       <ParameterPrimer />
       <SessionRail />

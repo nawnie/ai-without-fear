@@ -9,14 +9,20 @@ export default function Footer() {
           <BrandMark light />
           <span>AI Without Fear</span>
         </a>
-        <p>Practical AI education that helps people do more while keeping human judgment at the center.</p>
+        <p>Learn useful skills, build pathways toward work, and investigate AI in the public interest.</p>
         <nav className="footer-nav" aria-label="Footer navigation">
           <a href="/programs/">Program</a>
           <a href="/guides/">Guides</a>
+          <a href="/work-coop/">Work & Skills Co-op</a>
+          <a href="/research/">Research Co-op</a>
+          <a href="/opportunities/">Project briefs</a>
+          <a href="/who-we-serve/">Who we serve</a>
+          <a href="/partners/">Community partners</a>
+          <a href="/transparency/">Purpose & transparency</a>
           <a href="/about/">About</a>
           <a href={makeContactHref('AI Without Fear information request')}>{contactEmail}</a>
         </nav>
-        <p className="footer-meta">Nonprofit community education initiative in development.</p>
+        <p className="footer-meta">Nonprofit education and research initiative in development. No tax-exempt status or tax-deductible contributions are claimed.</p>
         <p className="footer-credit">
           Website built by <a href="https://aiembeddedsystems.com/">aiembeddedsystems.com</a>
         </p>

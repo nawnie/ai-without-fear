@@ -1,23 +1,21 @@
-import { contactHref } from '../data/content.js'
-
 export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="shell hero-layout">
         <div className="hero-copy">
+          <p className="page-eyebrow coop-hero-eyebrow">Education · work · research</p>
           <h1>
-            Practical AI skills for the people doing the <em>work.</em>
+            Learn AI. Build skills. Share what <em>works.</em>
           </h1>
           <p>
-            A proposed six-session community learning lab designed to help the people inside small
-            organizations expand what they can do with AI while keeping responsibility and human judgment
-            where they belong.
+            Practical AI education, pathways toward paid work, and research people can inspect.
+            We’re developing a community co-op for learners, builders, and the organizations they serve.
           </p>
           <div className="hero-actions">
-            <a className="button button--primary" href={contactHref}>Request information</a>
+            <a className="button button--primary" href="/opportunities/">Explore the co-op</a>
             <a className="text-link" href="/guides/">Use the free guides</a>
           </div>
-          <p className="nonprofit-note">A nonprofit community education initiative in development.</p>
+          <p className="nonprofit-note">A nonprofit education and research initiative in development.</p>
         </div>
         <figure className="hero-art">
           <img
