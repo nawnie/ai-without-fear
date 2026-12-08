@@ -13,6 +13,7 @@ export default function Footer() {
         <nav className="footer-nav" aria-label="Footer navigation">
           <a href="/programs/">Program</a>
           <a href="/guides/">Guides</a>
+          <a href="/resources/">Download resources</a>
           <a href="/work-coop/">Work & Skills Co-op</a>
           <a href="/research/">Research Co-op</a>
           <a href="/opportunities/">Project briefs</a>

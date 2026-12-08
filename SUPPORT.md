@@ -1,64 +1,18 @@
-# Support AI Without Fear
+# Contribute to AI Without Fear
 
-Support Shawn's AI projects and help fund ongoing AI Without Fear development.
+AI Without Fear is developing a nonprofit initiative for practical AI education, pathways toward work, and public-interest research.
 
-Contributions are voluntary and go toward project costs like models, storage, software, hosting, hardware, and documentation time.
+## Ways to help
 
-## Support Link
+- Report an error or an unclear explanation in a public guide.
+- Suggest improvements to plain language, keyboard access, or workshop instructions.
+- Reproduce a published research method and document the result, including failures.
+- Propose a bounded project with a clear community or educational benefit.
 
-- [Support on Venmo](https://venmo.com/code?user_id=4526061123536861189&created=1779356130)
+Start with the [public resource kit](https://ai-wf.org/resources/) or [share an idea](https://ai-wf.org/join/). Downloads do not require payment, an account, or an email address.
 
-## Public Wording (Safe Default)
+Before contributing work, agree on scope, credit, ownership, and reuse. An inquiry does not commit anyone to unpaid work.
 
-Use this wording in README pages, websites, PDFs, and app About tabs:
+## Current status
 
-> Support Shawn's AI projects.  
-> Contributions are voluntary project support and help fund development, testing, guides, tools, and local AI experiments.
-
-## One-Line Disclaimer
-
-Use this line wherever you place the support link:
-
-> Contributions are voluntary project support; they do not purchase a product, service, equity, or tax-deductible charity donation.
-
-## Copy Blocks
-
-### GitHub README
-
-> Support development on Venmo:  
-> https://venmo.com/code?user_id=4526061123536861189&created=1779356130
-
-### Website Footer
-
-> Support the work:  
-> https://venmo.com/code?user_id=4526061123536861189&created=1779356130
-
-### PDF Footer
-
-> Voluntary project support:  
-> https://venmo.com/code?user_id=4526061123536861189&created=1779356130
-
-### App/About Tab
-
-> Support continued development:  
-> https://venmo.com/code?user_id=4526061123536861189&created=1779356130
-
-## HTML Snippet
-
-```html
-<a href="https://venmo.com/code?user_id=4526061123536861189&created=1779356130" target="_blank" rel="noopener noreferrer">
-  Support on Venmo
-</a>
-```
-
-## Language to Avoid
-
-- "Donate to my charity"
-- "Tax-deductible donation"
-- "Official fundraiser"
-- "Nonprofit support"
-
-## Notes
-
-- Keep this positioned as project support or tip-jar style support.
-- If this evolves into paid products/services at scale, consider a business payment setup and separate terms.
+The public site does not collect payments or donations. It makes no claim of IRS recognition or tax-deductible contributions. Any future funded opportunity must state its payer, budget, scope, and participation terms before work begins.

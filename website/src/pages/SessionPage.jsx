@@ -1,10 +1,13 @@
 import ContactBand from '../components/ContactBand.jsx'
 import PageIntro from '../components/PageIntro.jsx'
+import SessionExercise from '../components/SessionExercise.jsx'
 import { sessions } from '../data/content.js'
+import { sessionExercises } from '../data/sessionExercises.js'
 
 export default function SessionPage({ session }) {
   const index = sessions.findIndex((item) => item.slug === session.slug)
   const nextSession = sessions[index + 1]
+  const exercise = sessionExercises[session.slug]
 
   return (
     <>
@@ -47,6 +50,8 @@ export default function SessionPage({ session }) {
           </ol>
         </div>
       </section>
+
+      {exercise ? <SessionExercise key={session.slug} exercise={exercise} /> : null}
 
       <section className="page-section page-section--worksheet" aria-labelledby="worksheet-title">
         <div className="shell worksheet-layout">

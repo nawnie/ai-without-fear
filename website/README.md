@@ -28,6 +28,8 @@ encoding; a successful build does not replace checking the responsive interface.
 | Route | Purpose |
 | --- | --- |
 | `/programs/`, `/guides/` | Existing community lab and free learning resources |
+| `/resources/` | Direct downloads of the workforce PDF, slides, poster, and learner handouts |
+| `/programs/session-1/`, `/programs/session-2/` | Session guides with six interactive practice scenarios each |
 | `/work-coop/` | Proposed learning, portfolio, and paid-work pathway |
 | `/research/` | Proposed public-interest research program |
 | `/opportunities/` | Filterable project board; accepts `track`, `funding`, and `q` |
@@ -43,6 +45,27 @@ and participation terms. Update the data model and related disclosure text when
 introducing a genuinely funded state; the current proposal defaults intentionally
 label every brief as proposed and unfunded. Keep `public/sitemap.xml` aligned
 with added or removed public routes.
+
+## Recovered learning resources
+
+The resource kit combines the saved v0.3 workforce guide and presentation with
+the v0.2 traffic-light poster and learner handouts. These source releases date
+from July 2026. The field guide's access paragraph points to the free downloads;
+the poster and learner handout PDFs retain their original content. The
+presentation's final slide uses the current contact and direct resource URL,
+and stale declarations for missing slide masters are removed from its package
+metadata.
+
+Files in `public/resources/` are directly accessible. Keep downloads free of
+registration, email capture, pricing, purchase links, and payment integrations.
+The older source's lead-capture endpoint and gated download form are not used.
+Technical model and hardware figures in the guide are dated reference material;
+check official sources before teaching those sections.
+
+`src/data/sessionExercises.js` adapts the two source exercises to the current
+session pages. Answers exist only in component memory, clear on reload, and
+are never transmitted. The suggested classifications are discussion prompts,
+not a certification or authorization to process real records.
 
 ## Interest form behavior
 

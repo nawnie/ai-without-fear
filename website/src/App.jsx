@@ -20,6 +20,7 @@ import OpportunitiesPage from './pages/OpportunitiesPage.jsx'
 import ProjectBriefPage from './pages/ProjectBriefPage.jsx'
 import JoinPage from './pages/JoinPage.jsx'
 import TransparencyPage from './pages/TransparencyPage.jsx'
+import ResourcesPage from './pages/ResourcesPage.jsx'
 import { getBrief } from './data/cooperative.js'
 import { sessions } from './data/content.js'
 
@@ -44,6 +45,11 @@ const routes = {
     title: 'Free Community AI Workshop Guides | AI Without Fear',
     description: 'Facilitator, learner, safety, presentation, technical, and session guides for community AI education.',
     element: <GuidesPage />,
+  },
+  '/resources/': {
+    title: 'Free Workforce AI Training Resources | AI Without Fear',
+    description: 'Download the workforce AI readiness field guide, Sessions 1–2 presentation, and printable workshop materials. No payment or registration is required.',
+    element: <ResourcesPage />,
   },
   '/guides/facilitator/': {
     title: 'Facilitator Guide | AI Without Fear',

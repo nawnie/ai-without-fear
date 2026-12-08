@@ -72,9 +72,9 @@ This repository is strongest for:
 
 The repository keeps the main Atlas folder name so existing internal references remain meaningful. The Gradio archive and packaged drop-in live inside the Atlas tree as update/history material instead of standing beside it as separate corpora.
 
-## Support
+## Contribute
 
-Support AI Without Fear project development, testing, guides, tools, and local AI experiments:
+Help improve the public learning materials, reproduce a research method, or report a correction. Public website resources are available without payment or registration.
 
-- [Support on Venmo](https://venmo.com/code?user_id=4526061123536861189&created=1779356130)
-- [Support policy and reusable copy](SUPPORT.md)
+- [Use the training resources](https://ai-wf.org/resources/)
+- [Ways to contribute](SUPPORT.md)
