@@ -14,6 +14,13 @@ import SessionPage from './pages/SessionPage.jsx'
 import SourcesPage from './pages/SourcesPage.jsx'
 import WhoWeServePage from './pages/WhoWeServePage.jsx'
 import WorkbookPage from './pages/WorkbookPage.jsx'
+import WorkCoopPage from './pages/WorkCoopPage.jsx'
+import ResearchCoopPage from './pages/ResearchCoopPage.jsx'
+import OpportunitiesPage from './pages/OpportunitiesPage.jsx'
+import ProjectBriefPage from './pages/ProjectBriefPage.jsx'
+import JoinPage from './pages/JoinPage.jsx'
+import TransparencyPage from './pages/TransparencyPage.jsx'
+import { getBrief } from './data/cooperative.js'
 import { sessions } from './data/content.js'
 
 function normalizePath(pathname) {
@@ -24,8 +31,8 @@ function normalizePath(pathname) {
 
 const routes = {
   '/': {
-    title: 'AI Without Fear | Community AI Readiness Lab',
-    description: 'A proposed six-session community learning lab with free guides for responsible, people-first AI use.',
+    title: 'AI Without Fear | Learn, Work & Research Together',
+    description: 'A nonprofit initiative in development for practical AI education, accessible pathways toward work, and public-interest research.',
     element: <HomePage />,
   },
   '/programs/': {
@@ -78,10 +85,41 @@ const routes = {
     description: 'People-first community AI education with privacy, judgment, and responsibility kept in human hands.',
     element: <AboutPage />,
   },
+  '/work-coop/': {
+    title: 'Work & Skills Co-op | AI Without Fear',
+    description: 'Explore the proposed Work & Skills Co-op: practical learning, mentored public-benefit projects, and pathways toward paid work.',
+    element: <WorkCoopPage />,
+  },
+  '/research/': {
+    title: 'Research Co-op | AI Without Fear',
+    description: 'Explore proposed public-interest AI investigations with reproducible methods, clear contribution terms, and findings people can inspect.',
+    element: <ResearchCoopPage />,
+  },
+  '/opportunities/': {
+    title: 'Project Briefs & Work Opportunities | AI Without Fear',
+    description: 'Browse proposed work and research projects with visible funding, time, equipment, deliverables, and participation terms.',
+    element: <OpportunitiesPage />,
+  },
+  '/join/': {
+    title: 'Register Co-op Interest | AI Without Fear',
+    description: 'Prepare a private email inquiry about the proposed Work & Skills Co-op, Research Co-op, or a community partnership.',
+    element: <JoinPage />,
+  },
+  '/transparency/': {
+    title: 'Nonprofit Purpose & Transparency | AI Without Fear',
+    description: 'Current initiative status, public-benefit commitments, participation terms, funding, and the relationship between AI-WF and AES.',
+    element: <TransparencyPage />,
+  },
 }
 
 function resolveRoute(path) {
   if (routes[path]) return routes[path]
+
+  const projectMatch = path.match(/^\/opportunities\/([^/]+)\/$/)
+  const brief = projectMatch ? getBrief(projectMatch[1]) : null
+  if (brief) {
+    return { title: `${brief.title} | AI Without Fear`, description: brief.summary, element: <ProjectBriefPage brief={brief} /> }
+  }
 
   const session = sessions.find((item) => path === `/programs/${item.slug}/`)
   if (session) {
@@ -106,6 +144,10 @@ export default function App() {
   useEffect(() => {
     document.title = route.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', route.description)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', route.title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', route.description)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', `https://ai-wf.org${path}`)
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://ai-wf.org${path}`)
     window.scrollTo(0, 0)
   }, [path, route.description, route.title])
 

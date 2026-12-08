@@ -7,11 +7,18 @@ export default function AboutPage() {
       <PageIntro
         eyebrow="About AI Without Fear"
         title="Teach the tool without handing it the room."
-        body="AI Without Fear is a nonprofit community education initiative in development. The work is built for people who need useful AI skills, plain boundaries, and enough knowledge to remain responsible for the outcome."
+        body="AI Without Fear is developing a nonprofit initiative for practical AI education, accessible pathways toward work, and public-interest research. People learn together, create useful work, and share findings while keeping responsibility and judgment in human hands."
       >
         <a className="button button--primary" href="/programs/">Explore the lab</a>
         <a className="text-link" href="/guides/">Use the free guides</a>
       </PageIntro>
+
+      <section className="page-section" aria-labelledby="about-coops-title">
+        <div className="shell editorial-split">
+          <div className="section-label"><p className="page-eyebrow">The next step</p><h2 id="about-coops-title">Learning that leads somewhere.</h2></div>
+          <div className="coop-prose"><p>The proposed <a href="/work-coop/">Work & Skills Co-op</a> connects practical learning with mentored public-benefit projects and pathways toward paid opportunities. The <a href="/research/">Research Co-op</a> brings people together to investigate useful questions and share evidence.</p><p>Both build on the free guides and Community AI Readiness Lab. <a href="/transparency/">Read the current status, funding approach, and relationship with AES.</a></p></div>
+        </div>
+      </section>
 
       <section className="page-section page-section--paper" aria-labelledby="mission-title">
         <div className="shell editorial-split">
