@@ -5,7 +5,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
   const links = [
-    ['/programs/', 'Learn'], ['/work-coop/', 'Work co-op'], ['/research/', 'Research'],
+    ['/programs/', 'Learn'], ['/resources/', 'Resources'], ['/work-coop/', 'Work co-op'], ['/research/', 'Research'],
     ['/opportunities/', 'Project briefs'], ['/about/', 'About'], ['/join/', 'Get involved'],
   ]
   return (

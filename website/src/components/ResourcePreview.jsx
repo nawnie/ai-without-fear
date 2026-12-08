@@ -9,6 +9,7 @@ export default function ResourcePreview() {
           <h2 id="resource-preview-title">Run the lab with your own team.</h2>
           <p>The guides are public, printable, and meant to be adapted. Start with one session or use the full six-session path.</p>
           <a className="text-link" href="/guides/">Open the guide library</a>
+          <p><a className="text-link" href="/resources/">Download the workforce guide and slides</a></p>
         </div>
         <div className="resource-rows">
           {guideLibrary.slice(0, 4).map((guide) => (

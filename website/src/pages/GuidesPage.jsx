@@ -12,6 +12,7 @@ export default function GuidesPage() {
       >
         <a className="button button--primary" href="/guides/presentation/">Start with the presentation</a>
         <a className="text-link" href="/guides/facilitator/">Read the facilitator guide</a>
+        <a className="text-link" href="/resources/">Get the workforce PDF and slides</a>
       </PageIntro>
 
       <section className="page-section page-section--paper" aria-labelledby="guide-library-title">

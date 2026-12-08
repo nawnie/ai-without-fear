@@ -12,6 +12,7 @@ export default function ProgramPage() {
       >
         <a className="button button--primary" href="/guides/presentation/">Get the presentation draft</a>
         <a className="text-link" href="/downloads/curriculum.md" download>Download the full curriculum</a>
+        <a className="text-link" href="/resources/">Download the Sessions 1–2 resource kit</a>
       </PageIntro>
 
       <section className="page-section page-section--paper" aria-labelledby="program-path-title">
@@ -42,7 +43,7 @@ export default function ProgramPage() {
             <h2 id="program-use-title">The material works as a series or a set of standalone workshops.</h2>
           </div>
           <div className="ruled-notes">
-            <p><strong>For a short introduction:</strong> pair Sessions 1 and 2.</p>
+            <p><strong>For a short introduction:</strong> pair Sessions 1 and 2, try their interactive exercises, and use the <a href="/resources/">workforce guide and presentation</a>.</p>
             <p><strong>For staff practice:</strong> add Session 3 and use approved public source material.</p>
             <p><strong>For an organization:</strong> complete the tool review, interim policy, and one safe workflow.</p>
             <p><strong>For any format:</strong> use public, fictional, or sanitized information during training.</p>
