@@ -1,0 +1,153 @@
+/* Theme refresh, Dec 2026: matches the Daily brief page.
+   Cool white and grey grounds, navy ink, one green accent, sans-serif type,
+   sentence-case labels, white cards with a thin rule. Replaces the cream,
+   peach and coral look and the serif headlines. */
+
+:root {
+  --navy: #0b2540;
+  --navy-soft: #24405c;
+  --green: #2f7a3a;
+  --green-light: #e8f3ea;
+  --coral: #2f7a3a;
+  --coral-soft: #e8f3ea;
+  --coral-pale: #f2f7f3;
+  --ink-muted: #4f6275;
+  --line: #dde4ea;
+  --paper: #f4f6f8;
+  color: var(--navy);
+}
+
+/* Grounds: no cream or peach anywhere. */
+.page-intro,
+.lab-intro,
+.brand-mark {
+  background: var(--white);
+}
+
+.lab-intro {
+  border-top-color: var(--line);
+}
+
+.page-section--paper,
+.resource-preview {
+  background: var(--paper);
+}
+
+.page-section--worksheet {
+  background-color: var(--white);
+}
+
+.page-intro {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Type: one sans family for headlines too. */
+.hero h1 em,
+.page-intro h1,
+.contact-band h2,
+.interest-section h2,
+.principle-copy h2,
+.principle-statement,
+.resource-preview-heading h2,
+.large-steps li::before,
+.deck-sections article > span,
+.slide-outline-list span,
+.workbook-page-heading span,
+.parameter-analogy {
+  font-family: inherit;
+}
+
+.page-intro h1,
+.contact-band h2,
+.interest-section h2,
+.principle-copy h2,
+.resource-preview-heading h2 {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.page-intro h1 {
+  font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+}
+
+.principle-statement {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+/* The hero's handwritten-style accent word becomes plain emphasis. */
+.hero h1 em {
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: var(--green);
+}
+
+.hero h1 em::after {
+  display: none;
+}
+
+/* Labels: sentence case, no wide tracking. */
+.page-eyebrow,
+.guide-directory em,
+.session-link-list__download {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.page-eyebrow {
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--green);
+}
+
+.coop-pathways .page-eyebrow {
+  color: #9fd3aa;
+  font-size: 0.95rem;
+}
+
+.coop-path-grid .text-link {
+  border-color: #9fd3aa;
+}
+
+/* Numbers and small accents in ink or green, never coral. */
+.large-steps li::before,
+.deck-sections article > span,
+.slide-outline-list span,
+.workbook-page-heading span {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+/* Calls to action: a calm green-tint band instead of peach. */
+.interest-section {
+  background: var(--green-light);
+}
+
+.workbook-warning {
+  background: var(--coral-pale);
+  border-left-color: var(--green);
+}
+
+/* Status badge: green tint instead of yellow-brown. */
+.coop-status-label {
+  background: var(--green-light);
+  color: #1f5a29;
+}
+
+.coop-terms {
+  border-top-color: var(--green);
+}
+
+/* Cards share the brief's look. */
+.coop-path-grid article,
+.coop-terms,
+.source-list a {
+  border-radius: 14px;
+}
+
+:focus-visible {
+  outline-color: #1d6fd6;
+}
