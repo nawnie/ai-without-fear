@@ -11,6 +11,7 @@ export default function Footer() {
         </a>
         <p>Learn useful skills, build pathways toward work, and investigate AI in the public interest.</p>
         <nav className="footer-nav" aria-label="Footer navigation">
+          <a href="/news/">Daily AI brief</a>
           <a href="/programs/">Program</a>
           <a href="/guides/">Guides</a>
           <a href="/work-coop/">Work & Skills Co-op</a>

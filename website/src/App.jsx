@@ -20,6 +20,8 @@ import OpportunitiesPage from './pages/OpportunitiesPage.jsx'
 import ProjectBriefPage from './pages/ProjectBriefPage.jsx'
 import JoinPage from './pages/JoinPage.jsx'
 import TransparencyPage from './pages/TransparencyPage.jsx'
+import NewsPage, { NewsBrief } from './pages/NewsPage.jsx'
+import { getNewsBrief } from './data/news.js'
 import { getBrief } from './data/cooperative.js'
 import { sessions } from './data/content.js'
 
@@ -105,6 +107,11 @@ const routes = {
     description: 'Prepare a private email inquiry about the proposed Work & Skills Co-op, Research Co-op, or a community partnership.',
     element: <JoinPage />,
   },
+  '/news/': {
+    title: 'Daily AI Brief: Real News and the Science Behind It | AI Without Fear',
+    description: 'Calm, sourced daily AI news. What happened, how it works in plain words, why it matters, and what it does not mean.',
+    element: <NewsPage />,
+  },
   '/transparency/': {
     title: 'Nonprofit Purpose & Transparency | AI Without Fear',
     description: 'Current initiative status, public-benefit commitments, participation terms, funding, and the relationship between AI-WF and AES.',
@@ -119,6 +126,12 @@ function resolveRoute(path) {
   const brief = projectMatch ? getBrief(projectMatch[1]) : null
   if (brief) {
     return { title: `${brief.title} | AI Without Fear`, description: brief.summary, element: <ProjectBriefPage brief={brief} /> }
+  }
+
+  const newsMatch = path.match(/^\/news\/(\d{4}-\d{2}-\d{2})\/$/)
+  const newsBrief = newsMatch ? getNewsBrief(newsMatch[1]) : null
+  if (newsBrief) {
+    return { title: `${newsBrief.title} | AI Without Fear`, description: newsBrief.summary, element: <NewsBrief brief={newsBrief} /> }
   }
 
   const session = sessions.find((item) => path === `/programs/${item.slug}/`)
