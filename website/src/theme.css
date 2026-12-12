@@ -151,3 +151,6 @@
 :focus-visible {
   outline-color: #1d6fd6;
 }
+
+.coop-research-brief .coop-tools { margin-top: 12px; font-size: 0.94rem; color: var(--ink-muted, #4b6075); }
+.coop-research-brief .coop-tools a { color: var(--green); font-weight: 600; }

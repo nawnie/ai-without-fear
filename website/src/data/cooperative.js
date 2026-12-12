@@ -35,6 +35,12 @@ export const projectBriefs = [
     method: ['Choose a task, quality rubric, baseline, and stop conditions before testing.', 'Record the exact software, model artifact, settings, and hardware for each run.', 'Repeat the test and ask a second reviewer to check the evidence.'],
     acceptance: 'Another participant can repeat the procedure, understand the limits, and account for failed runs. A faster result is not automatically a better result.',
     startingPoints: [{ label: 'Tool and Vendor Check session', href: '/programs/session-4/' }, { label: 'Sources and further reading', href: '/guides/sources/' }],
+    tools: [
+      { label: 'AI model memory fit: will the model fit on this computer?', href: 'https://aiembeddedsystems.com/tools/model-fit/' },
+      { label: 'Inference efficiency: tokens per joule and energy cost per million tokens', href: 'https://aiembeddedsystems.com/tools/efficiency/' },
+      { label: 'PC electricity cost: what the test runs cost to power', href: 'https://aiembeddedsystems.com/tools/electricity/' },
+      { label: 'Local vs cloud AI: compare with paying for an online service', href: 'https://aiembeddedsystems.com/tools/local-vs-cloud/' },
+    ],
   },
   {
     slug: 'workflow-reality-check',

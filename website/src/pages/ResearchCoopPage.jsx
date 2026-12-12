@@ -4,6 +4,12 @@ const proposedStudies = [
   {
     title: 'What can ordinary hardware actually do?',
     body: 'Compare a defined task on available consumer hardware. Record the model and software versions, settings, memory use, completion time, and output quality so someone else can repeat the measurement.',
+    tools: [
+      { label: 'AI model memory fit', href: 'https://aiembeddedsystems.com/tools/model-fit/' },
+      { label: 'Inference efficiency', href: 'https://aiembeddedsystems.com/tools/efficiency/' },
+      { label: 'PC electricity cost', href: 'https://aiembeddedsystems.com/tools/electricity/' },
+      { label: 'Local vs cloud AI', href: 'https://aiembeddedsystems.com/tools/local-vs-cloud/' },
+    ],
   },
   {
     title: 'Does this task benefit from AI?',
@@ -39,6 +45,14 @@ export default function ResearchCoopPage() {
               <article className="coop-research-brief" key={study.title}>
                 <h3>{study.title}</h3>
                 <p>{study.body}</p>
+                {study.tools && (
+                  <p className="coop-tools">
+                    Free planning calculators from AI Embedded Systems:{' '}
+                    {study.tools.map((tool, index) => (
+                      <span key={tool.href}>{index > 0 && ', '}<a href={tool.href} target="_blank" rel="noreferrer">{tool.label}</a></span>
+                    ))}
+                  </p>
+                )}
               </article>
             ))}
           </div>

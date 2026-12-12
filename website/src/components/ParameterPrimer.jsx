@@ -35,6 +35,11 @@ export default function ParameterPrimer() {
             Read the technical guide <span aria-hidden="true">→</span>
           </a>
           <p className="parameter-session-note">
+            More parameters need more memory. The free{' '}
+            <a href="https://aiembeddedsystems.com/tools/model-fit/" target="_blank" rel="noreferrer">AI model memory fit calculator</a>{' '}
+            from AI Embedded Systems shows whether a model will fit on your own graphics card.
+          </p>
+          <p className="parameter-session-note">
             Sessions 1 and 2 start with the analogy. Learners who want the math and model details can
             continue with the technical guide.
           </p>

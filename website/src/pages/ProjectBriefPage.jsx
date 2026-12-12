@@ -16,6 +16,7 @@ export default function ProjectBriefPage({ brief }) {
             <div><h2>What the pilot would produce</h2><ul>{brief.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></div>
             <div><h2>How we would test it</h2><ol>{brief.method.map((item) => <li key={item}>{item}</li>)}</ol></div>
             <div><h2>What counts as a useful result</h2><p>{brief.acceptance}</p></div>
+            {brief.tools && <div><h2>Free calculators for planning the test</h2><p>From AI Embedded Systems. They give estimates to compare against your own measurements.</p><ul>{brief.tools.map((item) => <li key={item.href}><a href={item.href} target="_blank" rel="noreferrer">{item.label}</a></li>)}</ul></div>}
             <div><h2>Start with existing learning material</h2><ul>{brief.startingPoints.map((item) => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}</ul></div>
           </div>
           <aside className="coop-terms" aria-labelledby="brief-terms-title">
