@@ -5,6 +5,64 @@
 
 export const newsBriefs = [
   {
+    date: '2026-12-12',
+    title: 'AI and doctors checking each other\'s work, a heart warning hidden in the liver, and what a lab\'s "uncertain" risk rating really says',
+    summary: 'Four AI stories with the science explained: radiologists and AI improving each other on brain tumour scans, heart failure clues found in routine heart CT scans, an HIV care app reaching more people, and a plain reading of one AI company\'s risk report.',
+    intro: 'This week\'s most solid AI results came from medicine, and the best of them were about teamwork: tools that make experts faster and more careful, tested on real data. We also read one AI company\'s risk report in full, because the headlines about it were scarier than the document.',
+    stories: [
+      {
+        id: 'ucl-brain-tumour',
+        tag: 'Medicine',
+        headline: 'Radiologists and AI made each other better at reading brain tumour scans',
+        happened: 'A University College London team tested 11 consultant radiologists from six London hospitals on 564 brain tumour MRI scans from the UK, US, Netherlands and Nigeria. With an AI tool\'s view shown alongside the scan, 8 of the 11 radiologists became more accurate, and each case took about a third less time. The study was published in Nature Communications, with UCL\'s announcement on December 10.',
+        science: 'Many brain tumour patients get an injection of contrast dye so the tumour "lights up" on the scan. The question here was whether you can tell, from a standard scan without dye, whether the tumour would light up, which could spare some patients the injection. The test ran both ways. Radiologists saw the AI\'s reading as an overlay, and the AI was also given the radiologist\'s answer and how confident they were. Each improved the other.',
+        matters: 'The most interesting finding is about confidence, not just accuracy. Only 2 of the 11 radiologists were well calibrated on their own, meaning their confidence matched how often they were right. With AI support, 8 were. Working alone, the AI was highly confident in every one of its mistakes. With a radiologist\'s input, it became more cautious. A tool that helps experts know when to double-check is safer than one that simply gives answers.',
+        notMean: 'This was one narrow task, tested with 11 radiologists and one AI tool on stored scans. It does not show that patients can safely skip dye today, and it was not a trial of real patient care. Three of the radiologists did not improve.',
+        sources: [
+          { label: 'UCL news release (EurekAlert)', url: 'https://www.eurekalert.org/news-releases/1153977' },
+        ],
+      },
+      {
+        id: 'liver-heart-failure',
+        tag: 'Heart health',
+        headline: 'An AI found early heart failure clues in the liver on routine heart scans',
+        happened: 'Researchers at Georgia Tech, University Hospitals in Cleveland and Houston Methodist published a study in the European Heart Journal: Cardiovascular Imaging, announced December 10. They used AI to read the part of the liver that happens to show up on coronary calcium scans, a common heart CT, and found patterns linked to future heart failure. The study covered more than 59,000 people.',
+        science: 'A coronary calcium scan is taken to look at the heart\'s arteries, but the top of the liver is in the picture too. The team had an AI outline the liver, then measured 954 texture and shape features in that area, a method called radiomics. They combined the most useful features into one "liver score," locked the formula, and tested it on people it had never seen. A higher score went with higher heart failure risk, and with signs of metabolic strain like fatty liver, diabetes and high triglycerides.',
+        matters: 'It uses scans people already had, so there is no extra radiation, dye or cost. The score was most useful for people current tools call low risk. Among people with a calcium score of zero, those with a high liver score developed heart failure about 2.5 times as often over five years (about 3% versus 1%).',
+        notMean: 'The gain over existing risk tools was modest. In the hospital system where it was not built, the link was much weaker and follow-up was short. This is an observational study, so it shows a link, not a cause, and the score is not yet approved for use in clinics. The senior author has licensing ties to imaging companies, which the paper discloses.',
+        sources: [
+          { label: 'Georgia Tech research news', url: 'https://news.research.gatech.edu/2026/12/10/researchers-use-ai-find-heart-failure-risk-clues-ct-scans' },
+          { label: 'Paper: Liver radiomics on routine cardiac CT identifies hepatic stress states that predict heart failure', url: 'https://academic.oup.com/ehjcimaging/advance-article/doi/10.1093/ehjci/jeag281/9036296' },
+        ],
+      },
+      {
+        id: 'hiv-app-referrals',
+        tag: 'Public health',
+        headline: 'AI helped an HIV care app in South Africa reach more people',
+        happened: 'Harvard engineers, Wits University in South Africa and collaborators at the World Health Organization ran a month-long pilot with Coach Mpilo, a free and confidential HIV care coach that people reach through WhatsApp in KwaZulu-Natal. When an AI chose which current users got small rewards for inviting others, the app gained about 50% more new users than when users were picked at random. Harvard announced the results on December 10.',
+        science: 'Word of mouth is one of the best ways to reach people who are not in care, but rewards cost money. Each day, 200 reward nudges went to randomly chosen users and 200 to users the AI picked as more likely to bring in friends. Comparing the two groups shows how much the AI\'s choices added. The AI also turned out to be good at spotting people who invite others even without a reward.',
+        matters: 'South Africa has about 8 million people living with HIV. Spending a small budget where it does the most good could help more people get support, using a tool they already have on their phones.',
+        notMean: 'These are early pilot results, not a peer-reviewed paper, and the announcement gives no full statistics or participant totals. Rewards to users who were already very active added less and less. The study counted new app users, not health outcomes such as people starting or staying on treatment.',
+        sources: [
+          { label: 'Harvard SEAS announcement', url: 'https://seas.harvard.edu/news/study-artificial-intelligence-can-connect-people-much-needed-hiv-healthcare' },
+        ],
+      },
+      {
+        id: 'anthropic-risk-update',
+        tag: 'Headline check',
+        headline: 'Headline check: what Anthropic\'s "uncertain" risk rating means',
+        happened: 'On December 10, Anthropic, the company that makes the Claude AI models, updated its public risk report. It moved its rating for one risk, AI speeding up AI research to a dangerous degree, from "low" to "uncertain." Some headlines made it sound like an alarm. The document itself is more measured.',
+        science: 'Some AI companies publish regular reports that rate specific risks. This one tracks whether AI could do so much of its own research that progress outpaces people\'s ability to keep it safe. Anthropic says its newest internal model is much more capable than the ones it rated in August. AI still cannot build its successors from scratch, but the company has seen the first cases of a model making an improvement good enough to use, on its own. "Uncertain" means, in the company\'s words, that it "can no longer confidently say that the risk is low," while calling "medium" or "high" an overstatement.',
+        matters: 'The company is acting on the rating. It delayed training its next major model until at least January to strengthen security and safety work, and it is testing a 14-day wait before new models can be used for further AI research. It also wrote that no AI company yet has security strong enough to stop the best-funded attackers from stealing a model. That kind of plain admission is useful for regulators and the public.',
+        notMean: 'The update did not report a dangerous incident, and the internal model is not a public product. The rating is partly a judgment call, and the company says its estimates of how fast research is speeding up are highly uncertain. "Uncertain" means "we can\'t rule it out with confidence," not "it\'s happening." This is the company describing its own work, so outside checks matter.',
+        sources: [
+          { label: 'Anthropic: Updating the alignment and AI R&D risk assessments', url: 'https://www.anthropic.com/news/risk-report-updates' },
+        ],
+      },
+    ],
+    takeaway: 'The best AI results this week did not replace people. They helped radiologists know when to double-check, found warning signs in scans people already had, and stretched a small health budget. The scariest headline turned out to be a company saying, carefully, what it is not yet sure about.',
+  },
+  {
     date: '2026-12-11',
     title: 'A map of the cell\'s switches, a rare-disease trial, and how to check if an image is AI-made',
     summary: 'Five AI stories from this week with the science explained: protein signalling maps, a randomized trial with doctors, molecule identification, image provenance checks, and a safety study that made scary headlines.',
