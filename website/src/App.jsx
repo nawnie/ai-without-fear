@@ -21,6 +21,8 @@ import ProjectBriefPage from './pages/ProjectBriefPage.jsx'
 import JoinPage from './pages/JoinPage.jsx'
 import TransparencyPage from './pages/TransparencyPage.jsx'
 import NewsPage, { NewsBrief } from './pages/NewsPage.jsx'
+import VibeCodingLanguagePage from './pages/VibeCodingLanguagePage.jsx'
+import { languageGuide } from './data/vibeCoding.js'
 import { getNewsBrief } from './data/news.js'
 import { getBrief } from './data/cooperative.js'
 import { sessions } from './data/content.js'
@@ -66,6 +68,11 @@ const routes = {
     title: 'Community AI Workshop Presentation Draft | AI Without Fear',
     description: 'Download an editable presentation draft and run the six-session workshop with your own team.',
     element: <PresentationPage />,
+  },
+  [languageGuide.path]: {
+    title: `Vibe Coding 101: ${languageGuide.title} | AI Without Fear`,
+    description: languageGuide.summary,
+    element: <VibeCodingLanguagePage />,
   },
   '/guides/sources/': {
     title: 'Sources and Further Reading | AI Without Fear',

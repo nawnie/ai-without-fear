@@ -192,6 +192,12 @@ export const outcomes = [
 
 export const guideLibrary = [
   {
+    title: 'Vibe Coding 101: choosing a language',
+    description: 'Which languages and stacks fit websites, phone apps, spreadsheets, games and hardware, and how to tell the AI before it defaults to Python.',
+    href: '/guides/vibe-coding/choosing-a-language/',
+    downloadHref: '/downloads/vibe-coding-101-choosing-a-language.md',
+  },
+  {
     title: 'Facilitator guide',
     description: 'Room setup, delivery rules, accessibility, sensitive-information response, and closeout.',
     href: '/guides/facilitator/',
