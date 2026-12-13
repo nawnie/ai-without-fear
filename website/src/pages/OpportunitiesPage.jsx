@@ -3,7 +3,7 @@ import PageIntro from '../components/PageIntro.jsx'
 import { boardQuery, filterBriefs, projectBriefs, readBoardFilters, tracks } from '../data/cooperative.js'
 
 export default function OpportunitiesPage() {
-  const [filters, setFilters] = useState(() => readBoardFilters(window.location.search))
+  const [filters, setFilters] = useState(() => readBoardFilters(typeof window === 'undefined' ? '' : window.location.search))
   const matches = filterBriefs(projectBriefs, filters)
   const fundedCount = projectBriefs.filter((brief) => brief.funding === 'paid').length
 

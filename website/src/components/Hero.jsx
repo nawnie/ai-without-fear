@@ -20,6 +20,8 @@ export default function Hero() {
         <figure className="hero-art">
           <img
             src="/assets/community-workshop.webp"
+            srcSet="/assets/community-workshop-768.webp 768w, /assets/community-workshop.webp 1536w"
+            sizes="(max-width: 900px) 100vw, 50vw"
             alt="A community facilitator and four adult learners talking around a workshop table"
             width="1536"
             height="1024"

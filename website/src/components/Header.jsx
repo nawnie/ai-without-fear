@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import BrandMark from './BrandMark.jsx'
 
-export default function Header() {
+export default function Header({ path: currentPath = '/' }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  const path = currentPath.replace(/\/+$/, '') || '/'
   const links = [
     ['/news/', 'Daily brief'], ['/programs/', 'Learn'], ['/work-coop/', 'Work co-op'], ['/research/', 'Research'],
     ['/opportunities/', 'Project briefs'], ['/about/', 'About'], ['/join/', 'Get involved'],

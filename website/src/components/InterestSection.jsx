@@ -27,10 +27,10 @@ export default function InterestSection() {
         </div>
         <figure className="cora-mascot">
           <img
-            src="/assets/cora-firefly.jpg"
+            src="/assets/cora-firefly-640.webp"
             alt="Cora, a friendly illustrated robot, holding out a hand beneath a glowing firefly"
-            width="1254"
-            height="1254"
+            width="640"
+            height="640"
             loading="lazy"
           />
           <figcaption>Meet Cora, our friendly guide for learning without the hype.</figcaption>

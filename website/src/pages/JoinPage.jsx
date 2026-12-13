@@ -4,7 +4,7 @@ import { contactEmail, makeContactHref } from '../data/content.js'
 import { getBrief, makeInterestDraft, projectBriefs } from '../data/cooperative.js'
 
 function initialForm() {
-  const params = new URLSearchParams(window.location.search)
+  const params = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search)
   const selected = getBrief(params.get('brief'))
   const track = ['work', 'research', 'partner'].includes(params.get('track')) ? params.get('track') : 'work'
   return { name: '', interest: selected?.track || track, brief: selected?.slug || '', skills: '', availability: '', message: '' }

@@ -1,1 +1,2 @@
-/* /index.html 200
+# Every page is prerendered to its own index.html at build time, and dist/404.html
+# answers unknown addresses with a real 404. No catch-all rewrite.

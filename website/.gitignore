@@ -5,3 +5,4 @@ dist/
 .codex-remote-attachments/
 *.log
 .DS_Store
+.ssr/

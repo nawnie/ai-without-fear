@@ -15,9 +15,11 @@ export default function Outcomes() {
           <figure className="outcomes-art">
             <img
               src="/assets/policy-workshop.webp"
+              srcSet="/assets/policy-workshop-768.webp 768w, /assets/policy-workshop.webp 1448w"
+              sizes="(max-width: 900px) 100vw, 45vw"
               alt="Three participants working together on a policy worksheet"
-              width="1450"
-              height="1088"
+              width="1448"
+              height="1086"
               loading="lazy"
             />
           </figure>

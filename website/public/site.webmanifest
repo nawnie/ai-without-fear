@@ -8,9 +8,15 @@
   "theme_color": "#082847",
   "icons": [
     {
-      "src": "/assets/cora-firefly.jpg",
-      "sizes": "1254x1254",
-      "type": "image/jpeg",
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

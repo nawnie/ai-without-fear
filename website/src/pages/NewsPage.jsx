@@ -5,7 +5,7 @@ function Story({ story, index }) {
   return (
     <article className="news-story" id={story.id} aria-labelledby={`${story.id}-title`}>
       <p className="news-story__tag"><span>{String(index + 1).padStart(2, '0')}</span>{story.tag}</p>
-      <h3 id={`${story.id}-title`}>{story.headline}</h3>
+      <h2 id={`${story.id}-title`}>{story.headline}</h2>
       <dl className="news-story__parts">
         <div><dt>What happened</dt><dd>{story.happened}</dd></div>
         <div><dt>How it works</dt><dd>{story.science}</dd></div>

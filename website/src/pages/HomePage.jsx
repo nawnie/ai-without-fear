@@ -7,11 +7,13 @@ import Communities from '../components/Communities.jsx'
 import ResourcePreview from '../components/ResourcePreview.jsx'
 import InterestSection from '../components/InterestSection.jsx'
 import CoopPaths from '../components/CoopPaths.jsx'
+import LatestBrief from '../components/LatestBrief.jsx'
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <LatestBrief />
       <CoopPaths />
       <LabIntro />
       <ParameterPrimer />
