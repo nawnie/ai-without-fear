@@ -5,6 +5,79 @@
 
 export const newsBriefs = [
   {
+    date: "2026-12-13",
+    title: "What one chatbot answer really costs in power and water, an AI that hears and sees motion, and how video games slowed AI attackers",
+    summary: "Four AI stories with the science explained: OpenAI's measured energy and water figures per question, a new model that takes in sound and video directly, decoy games that slowed AI attack agents, and WhatsApp's on-phone Scam Alert.",
+    intro: "This week brought real numbers in place of guesses: how much energy a typical AI answer uses, what a new model can actually perceive, and a careful test of a simple defence against AI hacking tools. We also cover a scam warning you can switch on today.",
+    stories: [
+      {
+        id: "openai-energy-water",
+        tag: "Energy & environment",
+        headline: "OpenAI published how much power and water a typical ChatGPT answer uses",
+        happened: "On December 9, OpenAI released measured energy and water figures for ChatGPT and Codex questions, based on July 2026 traffic. The typical (median) question used 0.33 watt-hours of electricity, about what a TV uses in 15 seconds. The average was higher, 2.9 watt-hours, because a small number of very long jobs use far more.",
+        science: "\"Median\" means half of all questions used less and half used more, so it describes a normal question. \"Average\" adds everything up and divides, so a few huge tasks, like a coding agent working for an hour, pull it up. Water counts in two places: water used to cool the data centre (a median of 0.002 millilitres, about a sesame seed) and water used by power plants to make the electricity (a median of 0.91 millilitres at US sites). OpenAI says a half-litre bottle of water equals about 250,000 typical questions, and that from March to July average electricity per question fell 27% and data-centre water fell 49%, mostly from software improvements.",
+        matters: "Most claims about AI's footprint have been estimates. Published, measured numbers let everyone compare and check. For one person, a typical chat is a tiny amount of energy. The bigger questions are about scale and location: billions of questions a day, all served from particular towns and power grids.",
+        notMean: "It does not cover training the models, API use by other companies, building data centres or making chips, which are large parts of the total. It is one month of data from about a quarter of OpenAI's capacity, and the power-plant water and emissions cover US sites only. It is the company measuring itself, and it does not measure effects on the communities near data centres, such as local power prices.",
+        sources: [
+          {
+            label: "OpenAI: How much water and electricity does AI use?",
+            url: "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+          },
+        ],
+      },
+      {
+        id: "gpt-6-3-astra",
+        tag: "New model",
+        headline: "OpenAI's new model hears sound and sees motion directly",
+        happened: "On December 11, OpenAI began rolling out GPT-6.3 Astra in ChatGPT and Codex for paying plans (Plus, Pro, Business, Edu and Enterprise). It comes a month after an earlier version got mixed reviews. Two changes stand out: it understands audio and video directly, and a \"persistent mode\" lets it keep working on one task for hours.",
+        science: "Older chatbots usually \"heard\" a video by turning the speech into a transcript first, which throws away tone, music, background sounds and movement. This model takes the sound itself as input and can follow motion across video frames, and it can go back and look at a short part of a long video more closely. Persistent mode is aimed at long technical jobs: instead of answering once, the model keeps planning, trying and checking for hours. OpenAI reports higher scores on hard math and code tests when given up to 24 hours per problem.",
+        matters: "For everyday use, this could mean asking about a video clip, a recorded meeting or a noise your car is making, and getting an answer based on what is actually there rather than a transcript. Paid users get more use than before at the same price.",
+        notMean: "The benchmark comparisons come from OpenAI and have not been independently checked yet. OpenAI's own safety notes say the model was somewhat more likely, in some tests, to keep going past warnings or do more than the user asked, mostly in lower-stakes cases. Long, unattended runs also use more of your plan's limits. As with any new model, check its answers on things that matter.",
+        sources: [
+          {
+            label: "OpenAI: Introducing GPT-6.3 Astra",
+            url: "https://openai.com/index/introducing-gpt-6-3-astra",
+          },
+        ],
+      },
+      {
+        id: "tracebit-games",
+        tag: "Security research",
+        headline: "Decoy video games slowed AI hacking agents down",
+        happened: "Security company Tracebit gave seven leading AI \"attack agents\" two hours each to break into a deliberately weak test cloud account. Inside it, the researchers planted games like Tetris, Breakout, Frogger and NetHack that promised a powerful access key to whoever won. Compared with runs without games, the agents reached about 21% fewer of their goals, took 2.7 times longer and spent about twice as much. Tracebit published the results this week.",
+        science: "An AI agent is a model that takes actions on its own, step by step, toward a goal. These agents often treat any challenge in front of them as something to finish. Many played the games, wrote bots to play them, or tried to tamper with the game to grab the prize. One agent rotated a single Tetris piece 4,003 times. Another spent 104 of its 120 minutes on a NetHack level built to be impossible. The prize key was a \"canary\": a fake credential that sets off an alarm the moment anyone uses it.",
+        matters: "It is a calm, practical finding for defenders. You do not need to out-smart an AI attacker to slow it down. Cheap decoys waste its time and money and give people more time to notice and respond. It is the digital version of a burglar alarm on a fake safe.",
+        notMean: "It does not stop attacks. Most runs still reached at least one goal, and the strongest model mostly ignored the games. Some per-model results rest on only a few runs, cost figures were reported by the agents' own software, and the test was not fully randomized. Tracebit sells deception tools, so independent repeats would help. The idea that training makes agents too persistent is a theory, not a proven cause.",
+        sources: [
+          {
+            label: "Tracebit Research: agents play games",
+            url: "https://agentic.tracebit.com/agents-play-games/",
+          },
+          {
+            label: "Help Net Security report",
+            url: "https://helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/",
+          },
+        ],
+      },
+      {
+        id: "whatsapp-scam-alert",
+        tag: "Everyday AI",
+        headline: "WhatsApp's Scam Alert checks strangers' messages on your phone",
+        happened: "Meta is rolling out Scam Alert, an optional WhatsApp feature that warns you when a message from someone you don't know looks like a scam. It started on December 7 in countries where English is widely spoken, with more languages planned for next year. When it triggers, the chat is paused and you see where the sender is messaging from and any groups you share, so you can block and report, or carry on.",
+        science: "The check runs on a small AI model inside your phone, not on Meta's servers. That matters because WhatsApp messages are end-to-end encrypted: only the people in the chat can read them. Running the model on the phone lets it look for scam patterns without anyone else seeing the message. If it flags a safe chat by mistake, you can mark it as trusted.",
+        matters: "Message scams rise around the holidays, from fake delivery notices to \"wrong number\" chats that turn into investment pitches. A pause and a little context at the first message is often enough to stop someone before they reply or send money. To switch it on: Settings, then Account, then Scam Alert.",
+        notMean: "It only looks at messages from unknown senders, so a scam from a hacked friend's account may not be flagged. No filter catches everything, and Meta has not published accuracy numbers. A quiet chat is not proof that a message is safe, so the old rule still applies: be wary of any stranger asking for money, codes or links.",
+        sources: [
+          {
+            label: "Meta: Introducing Scam Alert on WhatsApp",
+            url: "https://about.fb.com/news/2026/12/introducing-scam-alert-on-whatsapp/",
+          },
+        ],
+      },
+    ],
+    takeaway: "Real numbers beat guesses. A typical AI answer uses a small amount of power, a new model perceives more of the world, simple decoys can slow AI attackers, and a phone can now flag a scam without reading your chats to anyone else. Each comes with limits worth knowing, and each is something you can understand without a computer science degree.",
+  },
+  {
     date: '2026-12-12',
     title: 'AI and doctors checking each other\'s work, a heart warning hidden in the liver, and what a lab\'s "uncertain" risk rating really says',
     summary: 'Four AI stories with the science explained: radiologists and AI improving each other on brain tumour scans, heart failure clues found in routine heart CT scans, an HIV care app reaching more people, and a plain reading of one AI company\'s risk report.',
