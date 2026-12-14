@@ -5,6 +5,95 @@
 
 export const newsBriefs = [
   {
+    date: "2026-12-14",
+    title: "A new map of how cells pass signals, AI math proofs that still need human eyes, and what Texas found when it checked its data centers",
+    summary: "Four AI stories with the science explained: DeepMind's AlphaFold Kinome map of cell signals, OpenAI's math proofs that pass computer checks but still need human review, the Texas grid operator's data center audit, and the UK's draft voluntary AI safety practices.",
+    intro: "This week's real progress came with honest fine print. AI helped map the cell's wiring, produced math proofs that computers accept but people still have to read, and got a reality check from the Texas power grid. The UK also put its first AI safety practices out for comment.",
+    stories: [
+      {
+        id: "alphafold-kinome",
+        tag: "Biology",
+        headline: "DeepMind's AlphaFold Kinome maps which enzyme switches which protein",
+        happened: "On December 10, Google DeepMind released AlphaFold Kinome, a model built on AlphaFold 3, along with more than 150 million predictions for humans and five lab organisms (mouse, fruit fly, a worm and two yeasts). The predictions are free for non-commercial research in the public AlphaFold Database.",
+        science: "Cells pass messages by sticking small chemical \"tags\" (phosphate groups) onto proteins, which switches them on or off. The enzymes that add these tags are called kinases. Scientists can detect hundreds of thousands of tagged spots, but for more than 95% of them nobody knows which kinase did the tagging. The new model looks at a kinase and a target protein together in 3D and ranks which kinases are most likely responsible, with a confidence score. In DeepMind's tests, the right kinase was usually in its top 12 guesses, compared with the top 33 for the best lab screening method, which could cut a biologist's shortlist by about two-thirds. In a live check with Sir Paul Nurse's lab at the Francis Crick Institute, switching off one yeast kinase made the predicted targets lose their tags within minutes.",
+        matters: "Faulty signals inside cells are behind many diseases, including cancers. A good map of \"who switches what\" helps researchers choose which experiments to run first, saving time and money in the lab. It is the same pattern that made the original AlphaFold useful: the AI narrows the search, and scientists confirm the answer.",
+        notMean: "It is a preprint and has not been peer reviewed. The right answer was in the top 10 only about half the time, and the model skips the hardest cases rather than guess. It does not cover tyrosine kinases, and a 3D fit can't tell whether two proteins actually meet in the same place and time inside a real cell. It is not a new drug or treatment. The code is not public yet.",
+        sources: [
+          {
+            label: "Google DeepMind: AlphaFold Kinome",
+            url: "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          },
+          {
+            label: "EMBL: AlphaFold Database to add kinase data",
+            url: "https://www.embl.org/news/science-technology/alphafold-database-to-integrate-kinase-data/",
+          },
+        ],
+      },
+      {
+        id: "openai-math",
+        tag: "Math & verification",
+        headline: "OpenAI's big math proofs pass computer checks, but mathematicians aren't done",
+        happened: "On December 12, OpenAI added 12 AI-written manuscripts to its public math repository. They claim proofs of famous unsolved problems, including a 145-page claimed proof of the extended Riemann hypothesis and a version of the abc conjecture. OpenAI calls them \"raw research data,\" not finished papers. Mathematicians Andrew Sutherland (MIT) and Michael Rubinstein (University of Waterloo) ran the accompanying computer-checked proofs, and every check passed.",
+        science: "Alongside the written papers, the proofs were also written in Lean, a computer language where every step must follow exactly from basic rules. A small program called a proof checker reads each step and rejects anything that doesn't follow. Several independent checkers accepted these proofs. That is strong evidence that the Lean proofs have no gaps. But it only proves the statement as it was typed into Lean. If a definition was set up slightly differently from what mathematicians mean, the checker can confirm a proof of the wrong thing.",
+        matters: "This is a new way of doing math in public: AI drafts the proof and computers check it before people do. If the claims hold, they would answer questions mathematicians have worked on for decades. Either way, it shows why computer-checked proofs are valuable: they let anyone re-run the check instead of trusting a company's word.",
+        notMean: "These are not accepted results yet. Both mathematicians say whether the Lean statements match the real conjectures is a separate question that number theorists still need to audit line by line, and the written papers have not been peer reviewed. One mathematician described the long proof as hard to recognise as human mathematics. OpenAI withdrew three papers from the same repository in October after finding a sign error. Expect months of review before anyone can say \"solved.\"",
+        sources: [
+          {
+            label: "OpenAI math repository on GitHub",
+            url: "https://github.com/openai/math",
+          },
+          {
+            label: "The Decoder: mathematicians' reactions",
+            url: "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+          },
+        ],
+      },
+      {
+        id: "ercot-audit",
+        tag: "Energy & your bill",
+        headline: "Texas checked 252 proposed data centers and cut 18",
+        happened: "On December 10, ERCOT, which runs most of the Texas power grid, published two reports ordered by Governor Abbott in August. In the first, it checked 252 very large proposed facilities (mostly data centers and crypto mines) that want power in its first connection study. 234 met the rules and 18, about 11 gigawatts of requested power, were disqualified. A second report gathered about 56,000 data points from more than 400 facilities on their power and water use, public subsidies, ownership, and local noise, light and traffic.",
+        science: "A grid operator has to plan power plants and power lines years ahead, based on who says they will need electricity. In June, ERCOT's waiting list held about 474 gigawatts of requests, roughly 90% from data centers and crypto mining, which is several times more than Texas has ever used at once. Some requests are duplicates or speculative, where a developer applies at several sites but plans to build at one. An audit like this separates firm projects from wishful ones so the grid isn't built for demand that never shows up.",
+        matters: "Power lines and plants are paid for by everyone on the grid. Planning for phantom demand can raise household bills, and under-planning can strain the grid. Tom's Hardware reports that about two-thirds of large-load applicants have no confirmed customer yet, which matches outside estimates that much of the requested AI power won't be built. Texas regulators will discuss the reports on December 17, and the connection study restarts in January.",
+        notMean: "ERCOT's announcement gives no figures on what any of this will cost households, so claims that bills will rise by a set amount aren't backed by these reports. We could not confirm the \"two-thirds without customers\" figure in ERCOT's own summary. Passing the audit only means a project met the paperwork rules; it is not approval to switch on.",
+        sources: [
+          {
+            label: "ERCOT news release, December 10",
+            url: "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+          },
+          {
+            label: "ERCOT Batch Zero audit report (PDF)",
+            url: "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+          },
+          {
+            label: "Tom's Hardware report",
+            url: "https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher",
+          },
+        ],
+      },
+      {
+        id: "uk-aisi",
+        tag: "Safety & policy",
+        headline: "The UK published its first voluntary AI safety practices",
+        happened: "On December 10, the UK's AI Security Institute published first drafts of three technical best practices for companies building the most advanced AI models, written with input from Anthropic, Google DeepMind, Meta and OpenAI. They come ahead of the G20 summit in Miami, and the UK takes over the G20 presidency next year.",
+        science: "The practices rest on three ideas: be able to spot when an AI system goes wrong and step in, be open about how fast AI is advancing, and check and write down risks. The government also set out four goals for a proposed international \"Manchester Compact\": AI behaves as intended and people can intervene, governments and the public hear about risks and incidents promptly, independent experts can verify safety claims, and AI is kept away from bad actors.",
+        matters: "Safety promises mean more when there is a shared, checkable standard behind them. Practices like incident reporting and outside verification are how other industries, such as aviation, built trust. Having the major labs help write them makes it more likely they'll be used in practice.",
+        notMean: "They are voluntary and create no legal duties. They are a first version open for feedback from developers, governments and experts over the coming months, and they don't by themselves change how any chatbot you use works today.",
+        sources: [
+          {
+            label: "UK government announcement",
+            url: "https://gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice",
+          },
+          {
+            label: "AI Security Institute: first technical best practices",
+            url: "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
+          },
+        ],
+      },
+    ],
+    takeaway: "The useful pattern this week is checking. AI suggests which protein switches which, and a lab confirms it. AI writes a proof, and a computer and then mathematicians check it. Data centers ask for power, and the grid operator audits the requests. Progress you can check is progress you don't have to fear.",
+  },
+  {
     date: "2026-12-13",
     title: "What one chatbot answer really costs in power and water, an AI that hears and sees motion, and how video games slowed AI attackers",
     summary: "Four AI stories with the science explained: OpenAI's measured energy and water figures per question, a new model that takes in sound and video directly, decoy games that slowed AI attack agents, and WhatsApp's on-phone Scam Alert.",
