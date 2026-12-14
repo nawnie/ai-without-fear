@@ -12,6 +12,7 @@ export const newsBriefs = [
     stories: [
       {
         id: "alphafold-kinome",
+        followUp: { date: "2026-12-11", id: "alphafold-kinome" },
         tag: "Biology",
         headline: "DeepMind's AlphaFold Kinome maps which enzyme switches which protein",
         happened: "On December 10, Google DeepMind released AlphaFold Kinome, a model built on AlphaFold 3, along with more than 150 million predictions for humans and five lab organisms (mouse, fruit fly, a worm and two yeasts). The predictions are free for non-commercial research in the public AlphaFold Database.",
@@ -91,7 +92,7 @@ export const newsBriefs = [
         ],
       },
     ],
-    takeaway: "The useful pattern this week is checking. AI suggests which protein switches which, and a lab confirms it. AI writes a proof, and a computer and then mathematicians check it. Data centers ask for power, and the grid operator audits the requests. Progress you can check is progress you don't have to fear.",
+    takeaway: "The useful pattern this week is checking. AI suggests which protein switches which, and a lab confirms it. AI writes a proof, and a computer and then mathematicians check it. Data centers ask for power, and the grid operator audits the requests.",
   },
   {
     date: "2026-12-13",
@@ -104,7 +105,7 @@ export const newsBriefs = [
         tag: "Energy & environment",
         headline: "OpenAI published how much power and water a typical ChatGPT answer uses",
         happened: "On December 9, OpenAI released measured energy and water figures for ChatGPT and Codex questions, based on July 2026 traffic. The typical (median) question used 0.33 watt-hours of electricity, about what a TV uses in 15 seconds. The average was higher, 2.9 watt-hours, because a small number of very long jobs use far more.",
-        science: "\"Median\" means half of all questions used less and half used more, so it describes a normal question. \"Average\" adds everything up and divides, so a few huge tasks, like a coding agent working for an hour, pull it up. Water counts in two places: water used to cool the data centre (a median of 0.002 millilitres, about a sesame seed) and water used by power plants to make the electricity (a median of 0.91 millilitres at US sites). OpenAI says a half-litre bottle of water equals about 250,000 typical questions, and that from March to July average electricity per question fell 27% and data-centre water fell 49%, mostly from software improvements.",
+        science: "\"Median\" means half of all questions used less and half used more, so it describes a normal question. \"Average\" adds everything up and divides, so a few huge tasks, like a coding agent working for an hour, pull it up. Water counts in two places: water used to cool the data centre (a median of 0.002 millilitres, about a sesame seed) and water used by power plants to make the electricity (a median of 0.91 millilitres at US sites). OpenAI estimates that 250,000 median queries consume about half a liter of water directly at its data centers. Water used to generate electricity is counted separately. OpenAI also says that from March to July average electricity per question fell 27% and data-centre water fell 49%, mostly from software improvements.",
         matters: "Most claims about AI's footprint have been estimates. Published, measured numbers let everyone compare and check. For one person, a typical chat is a tiny amount of energy. The bigger questions are about scale and location: billions of questions a day, all served from particular towns and power grids.",
         notMean: "It does not cover training the models, API use by other companies, building data centres or making chips, which are large parts of the total. It is one month of data from about a quarter of OpenAI's capacity, and the power-plant water and emissions cover US sites only. It is the company measuring itself, and it does not measure effects on the communities near data centres, such as local power prices.",
         sources: [
@@ -152,7 +153,7 @@ export const newsBriefs = [
         id: "whatsapp-scam-alert",
         tag: "Everyday AI",
         headline: "WhatsApp's Scam Alert checks strangers' messages on your phone",
-        happened: "Meta is rolling out Scam Alert, an optional WhatsApp feature that warns you when a message from someone you don't know looks like a scam. It started on December 7 in countries where English is widely spoken, with more languages planned for next year. When it triggers, the chat is paused and you see where the sender is messaging from and any groups you share, so you can block and report, or carry on.",
+        happened: "WhatsApp is introducing an optional tool that checks incoming messages from unfamiliar contacts for signs of fraud. The analysis runs directly on the user's device. It started on December 7 in countries where English is widely spoken, with more languages planned for next year. When it triggers, the chat is paused and you see where the sender is messaging from and any groups you share, so you can block and report, or carry on.",
         science: "The check runs on a small AI model inside your phone, not on Meta's servers. That matters because WhatsApp messages are end-to-end encrypted: only the people in the chat can read them. Running the model on the phone lets it look for scam patterns without anyone else seeing the message. If it flags a safe chat by mistake, you can mark it as trusted.",
         matters: "Message scams rise around the holidays, from fake delivery notices to \"wrong number\" chats that turn into investment pitches. A pause and a little context at the first message is often enough to stop someone before they reply or send money. To switch it on: Settings, then Account, then Scam Alert.",
         notMean: "It only looks at messages from unknown senders, so a scam from a hacked friend's account may not be flagged. No filter catches everything, and Meta has not published accuracy numbers. A quiet chat is not proof that a message is safe, so the old rule still applies: be wary of any stranger asking for money, codes or links.",
@@ -170,7 +171,7 @@ export const newsBriefs = [
     date: '2026-12-12',
     title: 'AI and doctors checking each other\'s work, a heart warning hidden in the liver, and what a lab\'s "uncertain" risk rating really says',
     summary: 'Four AI stories with the science explained: radiologists and AI improving each other on brain tumour scans, heart failure clues found in routine heart CT scans, an HIV care app reaching more people, and a plain reading of one AI company\'s risk report.',
-    intro: 'This week\'s most solid AI results came from medicine, and the best of them were about teamwork: tools that make experts faster and more careful, tested on real data. We also read one AI company\'s risk report in full, because the headlines about it were scarier than the document.',
+    intro: 'This week\'s most solid AI results came from medicine, and the best of them were about teamwork: tools that make experts faster and more careful, tested on real data. We also read one AI company\'s updated risk report in full.',
     stories: [
       {
         id: 'ucl-brain-tumour',
@@ -178,7 +179,7 @@ export const newsBriefs = [
         headline: 'Radiologists and AI made each other better at reading brain tumour scans',
         happened: 'A University College London team tested 11 consultant radiologists from six London hospitals on 564 brain tumour MRI scans from the UK, US, Netherlands and Nigeria. With an AI tool\'s view shown alongside the scan, 8 of the 11 radiologists became more accurate, and each case took about a third less time. The study was published in Nature Communications, with UCL\'s announcement on December 10.',
         science: 'Many brain tumour patients get an injection of contrast dye so the tumour "lights up" on the scan. The question here was whether you can tell, from a standard scan without dye, whether the tumour would light up, which could spare some patients the injection. The test ran both ways. Radiologists saw the AI\'s reading as an overlay, and the AI was also given the radiologist\'s answer and how confident they were. Each improved the other.',
-        matters: 'The most interesting finding is about confidence, not just accuracy. Only 2 of the 11 radiologists were well calibrated on their own, meaning their confidence matched how often they were right. With AI support, 8 were. Working alone, the AI was highly confident in every one of its mistakes. With a radiologist\'s input, it became more cautious. A tool that helps experts know when to double-check is safer than one that simply gives answers.',
+        matters: 'The most interesting finding is about confidence, not just accuracy. Only 2 of the 11 radiologists were well calibrated on their own, meaning their confidence matched how often they were right. With AI support, 8 were. Working alone, the AI was highly confident in every one of its mistakes. With a radiologist\'s input, it became more cautious.',
         notMean: 'This was one narrow task, tested with 11 radiologists and one AI tool on stored scans. It does not show that patients can safely skip dye today, and it was not a trial of real patient care. Three of the radiologists did not improve.',
         sources: [
           { label: 'UCL news release (EurekAlert)', url: 'https://www.eurekalert.org/news-releases/1153977' },
@@ -213,7 +214,7 @@ export const newsBriefs = [
         id: 'anthropic-risk-update',
         tag: 'Headline check',
         headline: 'Headline check: what Anthropic\'s "uncertain" risk rating means',
-        happened: 'On December 10, Anthropic, the company that makes the Claude AI models, updated its public risk report. It moved its rating for one risk, AI speeding up AI research to a dangerous degree, from "low" to "uncertain." Some headlines made it sound like an alarm. The document itself is more measured.',
+        happened: 'On December 10, Anthropic, the company that makes the Claude AI models, updated its public risk report. It moved its rating for one risk, AI speeding up AI research to a dangerous degree, from "low" to "uncertain."',
         science: 'Some AI companies publish regular reports that rate specific risks. This one tracks whether AI could do so much of its own research that progress outpaces people\'s ability to keep it safe. Anthropic says its newest internal model is much more capable than the ones it rated in August. AI still cannot build its successors from scratch, but the company has seen the first cases of a model making an improvement good enough to use, on its own. "Uncertain" means, in the company\'s words, that it "can no longer confidently say that the risk is low," while calling "medium" or "high" an overstatement.',
         matters: 'The company is acting on the rating. It delayed training its next major model until at least January to strengthen security and safety work, and it is testing a 14-day wait before new models can be used for further AI research. It also wrote that no AI company yet has security strong enough to stop the best-funded attackers from stealing a model. That kind of plain admission is useful for regulators and the public.',
         notMean: 'The update did not report a dangerous incident, and the internal model is not a public product. The rating is partly a judgment call, and the company says its estimates of how fast research is speeding up are highly uncertain. "Uncertain" means "we can\'t rule it out with confidence," not "it\'s happening." This is the company describing its own work, so outside checks matter.',
@@ -222,7 +223,7 @@ export const newsBriefs = [
         ],
       },
     ],
-    takeaway: 'The best AI results this week did not replace people. They helped radiologists know when to double-check, found warning signs in scans people already had, and stretched a small health budget. The scariest headline turned out to be a company saying, carefully, what it is not yet sure about.',
+    takeaway: 'The best AI results this week did not replace people. They helped radiologists know when to double-check, found warning signs in scans people already had, and stretched a small health budget. Anthropic\'s updated assessment describes uncertainty about the level of risk. The report does not establish that the predicted outcome has occurred.',
   },
   {
     date: '2026-12-11',
@@ -236,7 +237,7 @@ export const newsBriefs = [
         headline: 'AlphaFold Kinome maps which "switch" enzymes act on which proteins',
         happened: 'On December 10, Google DeepMind and EMBL-EBI released AlphaFold Kinome, a model built on AlphaFold 3. It made more than 150 million predictions about which kinase enzymes tag which protein sites, across humans, mice, fruit flies, worms and two kinds of yeast. The predictions are free for non-commercial research in the AlphaFold Database.',
         science: 'Cells switch proteins on and off by attaching small phosphate tags to them. Enzymes called kinases do the tagging, and for more than 95% of known tag sites nobody knows which kinase is responsible. Confirming one link in the lab is slow and costly. The model looks at the kinase and the whole target protein together in 3D, ranks every candidate kinase for each site, and gives a confidence rating. In DeepMind\'s tests, the right kinase usually landed in the top 12 candidates, compared with the top 33 for lab peptide screens.',
-        matters: 'A biologist hunting for the kinase behind a disease signal can start from a much shorter list. That saves months of lab work, and the free database means small labs get the same head start as large ones.',
+        matters: 'A biologist hunting for the kinase behind a disease signal can start from a much shorter list. This could reduce the time researchers spend identifying which experiments to run. DeepMind describes this as a potential benefit. The free database means small labs get the same head start as large ones.',
         notMean: 'It does not replace the lab. The model predicts what can fit together, not whether two proteins actually meet in the same tissue at the same time. Low-confidence predictions are flagged so researchers know when not to trust them, and the results are a preprint, not yet peer reviewed.',
         sources: [
           { label: 'Google DeepMind announcement', url: 'https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/' },

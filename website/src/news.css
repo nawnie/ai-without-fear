@@ -66,6 +66,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.news-story__followup {
+  margin: -8px 0 20px;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
 .news-story h2 {
   margin: 0 0 20px;
   font-size: clamp(1.3rem, 2.2vw, 1.7rem);

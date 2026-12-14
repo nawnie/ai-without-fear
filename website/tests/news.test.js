@@ -28,3 +28,13 @@ test('unknown dates do not resolve to a brief', () => {
   assert.equal(getNewsBrief('__proto__'), null)
   assert.equal(formatNewsDate('2026-12-11'), 'Friday, December 11, 2026')
 })
+
+test('follow-up stories link to an earlier brief that has that story', () => {
+  for (const brief of newsBriefs) {
+    for (const story of brief.stories.filter((item) => item.followUp)) {
+      const earlier = getNewsBrief(story.followUp.date)
+      assert.ok(earlier && earlier.date < brief.date, `${story.id} follow-up date`)
+      assert.ok(earlier.stories.some((item) => item.id === story.followUp.id), `${story.id} follow-up story`)
+    }
+  }
+})

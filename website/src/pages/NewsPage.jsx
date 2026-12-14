@@ -6,6 +6,11 @@ function Story({ story, index }) {
     <article className="news-story" id={story.id} aria-labelledby={`${story.id}-title`}>
       <p className="news-story__tag"><span>{String(index + 1).padStart(2, '0')}</span>{story.tag}</p>
       <h2 id={`${story.id}-title`}>{story.headline}</h2>
+      {story.followUp && (
+        <p className="news-story__followup">
+          Follow-up: we first covered this in the <a href={`/news/${story.followUp.date}/#${story.followUp.id}`}>{formatNewsDate(story.followUp.date)} brief</a>.
+        </p>
+      )}
       <dl className="news-story__parts">
         <div><dt>What happened</dt><dd>{story.happened}</dd></div>
         <div><dt>How it works</dt><dd>{story.science}</dd></div>
