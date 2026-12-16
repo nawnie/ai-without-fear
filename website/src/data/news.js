@@ -5,6 +5,87 @@
 
 export const newsBriefs = [
   {
+    date: "2026-12-15",
+    title: "What clinicians found when an AI drafted their notes, a daily truck run with no one in the cab, and who decides which AI helpers can use WhatsApp",
+    summary: "Four AI stories with the science explained: a Norwegian hospital study of errors in AI-drafted clinic notes, Kodiak's daily driverless truck route from Dallas to Houston, the UK competition regulator's interim order on AI agents in WhatsApp, and Anthropic's survey of 490,074 Claude users.",
+    intro: "Today's stories cover a hospital study of AI-drafted clinic notes, a driverless freight route in Texas, a UK competition order about AI agents in a messaging app, and a large survey of Claude users run by Anthropic. Each one comes with limits on what it shows.",
+    stories: [
+      {
+        id: "ai-scribe",
+        tag: "Medicine",
+        headline: "Clinicians flagged a major error in about 1 in 8 checked AI-drafted notes",
+        happened: "On December 14, the journal NEJM AI published a case study from a Norwegian hospital. For five weeks, 28 clinicians in oncology, psychiatry, ear-nose-and-throat and orthopedic outpatient clinics used a commercial \"ambient AI scribe\" during routine appointments. The system produced 578 draft notes, and clinicians filled in a short review form for 355 of them. In 42 of those 355 forms (11.8%), the clinician reported at least one major error, defined as an error that could affect treatment, the course of illness or a diagnosis if it were not corrected.",
+        science: "An ambient scribe listens to the conversation between clinician and patient. First, speech recognition turns the audio into a written transcript. Then a language model turns that transcript into a draft clinical note, which the clinician reviews, corrects and signs. The study traced where each major error started: 45.2% came from the transcript step alone, 33.3% from the language model step alone, and 14.3% from both. The most common kinds were factual mistakes (57.1%), added details that were not said (28.6%) and missing information (23.8%). One report could include more than one kind. Clinicians also noted minor errors on 51.0% of forms, and rated overall draft quality as good or very good on 67.6%.",
+        matters: "Hospitals are adopting these tools to reduce time spent on paperwork. This study shows that errors can enter at two separate steps, and that nearly half of the major errors began with speech recognition, here in Norwegian, before any language model was involved. The authors conclude that clinicians need to check each note before finalizing it, and that hospitals should monitor the whole process, including how well speech recognition works in the local language.",
+        notMean: "These were drafts that clinicians reviewed before signing, so the figures describe errors caught in drafts, not errors in final medical records. Forms were filled in for 61.4% of notes, and the authors say this incomplete reporting limits conclusions about all notes. It is one hospital, one unnamed product, five weeks, and errors reported by the clinicians themselves. Harm was graded as potential, not observed: 37 of the 42 reports were rated low or moderate, 3 considerable, 2 could not be judged, and none severe or life-threatening. The study did not compare these drafts with notes written without AI.",
+        sources: [
+          {
+            label: "NEJM AI: Clinician-Reported Major Errors during Deployment of an Ambient AI Scribe in Norwegian Outpatient Care",
+            url: "https://ai.nejm.org/doi/10.1056/AIcs2600962",
+          },
+          {
+            label: "PubMed abstract",
+            url: "https://pubmed.ncbi.nlm.nih.gov/43184028/",
+          },
+        ],
+      },
+      {
+        id: "kodiak",
+        tag: "Transportation",
+        headline: "A driverless truck now runs Dallas to Houston daily",
+        happened: "On December 14, Kodiak AI announced daily commercial freight runs between Dallas and Houston for IKEA with no human in the cab. The company says the first driverless trip took place on December 5. TechCrunch reports that one truck is running driverless on the route so far, and that Kodiak plans five such highway trucks by the end of the year.",
+        science: "A self-driving truck uses sensors and AI software to see the road and decide how to steer, brake and change lanes. Companies do not approve these systems for every road. They define an \"operating environment\": a specific route and set of conditions the system is designed for. Before removing the safety driver, Kodiak says it completed a \"safety case,\" which is a structured written argument, backed by test evidence, that the system is acceptably safe within that environment. Kodiak says it drove more than 800,000 miles and nearly 1,400 loads on this lane over four years with a safety driver aboard, and about 300,000 miles with no one in the cab on private industrial roads in the Permian Basin.",
+        matters: "This marks a change on this route from testing with a backup driver to paid service without one, which Kodiak calls a first step toward long-haul driverless trucking at larger scale. Kodiak is not alone: TechCrunch notes that Aurora also runs driverless freight in Texas.",
+        notMean: "Kodiak's announcement does not publish crash or incident data, describe the limits of its operating environment (such as weather or hours), or say whether remote staff can assist the trucks. The 800,000 highway miles were driven with a person ready to take over, so they are not a driverless safety record. Kodiak's release cites a federal estimate that human error plays a role in most crashes. That figure is about human drivers and does not show how Kodiak's system performs. This is one route with a very small number of trucks.",
+        sources: [
+          {
+            label: "Kodiak AI news release, December 14",
+            url: "https://investors.kodiak.ai/news-releases/news-release-details/kodiak-ai-launches-daily-commercial-driverless-highway-service",
+          },
+          {
+            label: "TechCrunch report",
+            url: "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/",
+          },
+        ],
+      },
+      {
+        id: "cma-whatsapp",
+        tag: "Rules & competition",
+        headline: "The UK orders Meta to keep WhatsApp open to rival AI agents for now",
+        happened: "On December 14, the UK's Competition and Markets Authority (CMA) ordered Meta to let other companies' AI agents keep operating on WhatsApp on the same terms that applied before the CMA opened an investigation on December 9. Meta must also not give its own AI agent, Muse, better access or more prominent placement than rival agents.",
+        science: "An AI agent on WhatsApp is a chatbot account run by a company that people can message to ask questions or get tasks done. The CMA suspects Meta may be abusing a dominant position by blocking rival agents while promoting its own. Under UK competition law, a regulator can impose \"interim measures,\" which are temporary orders while an investigation continues, when it is concerned that harm could happen before it reaches a decision. Failing to follow them can lead to financial penalties.",
+        matters: "Messaging apps are one of the ways people reach AI assistants. Whoever controls access to a widely used app can influence which assistants people are able to choose. The CMA says it acted quickly to stop rival agents from being removed while the market for these agents is still forming.",
+        notMean: "The CMA has not found that Meta broke the law, and the order does not decide the outcome of the investigation. The measures apply in the UK. The CMA's announcement does not describe any specific change to how the app looks or works, and it does not include a response from Meta.",
+        sources: [
+          {
+            label: "UK Competition and Markets Authority announcement",
+            url: "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
+          },
+        ],
+      },
+      {
+        id: "anthropic-survey",
+        tag: "Society & research methods",
+        headline: "What 490,074 Claude users told Anthropic about AI",
+        happened: "On December 10, the AI company Anthropic published an analysis of 490,074 interviews with users of its chatbot Claude in 180 countries, conducted between September 29 and October 7. Participants answered a pop-up invitation. Each interview took about 15 minutes, and 187,098 participants agreed to have their transcripts made public.",
+        science: "Instead of a multiple-choice questionnaire, an AI interviewer asked nine open questions and follow-ups, and answers were then sorted into categories. Anthropic reports that requests for safer AI were most common in higher-income regions, while requests for better access and lower cost were most common in lower-income regions. About 6% of respondents in high-income countries asked for AI development to slow down or pause. On education, students called their own AI use helpful 74% of the time, parents said the same of their children's use 62% of the time, students of their classmates' use 34%, and teachers of their students' use 14%.",
+        matters: "The education figures show a pattern worth knowing when reading any survey: people judged AI use quite differently depending on whose use they were describing. Anthropic also reports that 96% of positive stories were about the respondent's own use. Because many transcripts are public, other researchers can examine the raw answers.",
+        notMean: "The results do not represent the general public. Anthropic itself says participants were Claude users who chose to take part, and that its example questions likely steered some answers. The links between income and requests are measured across regions, not individual people. Anthropic ran and analyzed the study of its own product's users, and its results page does not describe in detail how answers were categorized. We found no independent review of the study.",
+        sources: [
+          {
+            label: "Anthropic Institute: analysis of the interviews",
+            url: "https://institute.anthropic.com/your-thoughts-on-ai/analysis/",
+          },
+          {
+            label: "Anthropic: study announcement and participation terms",
+            url: "https://anthropic.com/research/your-thoughts-on-ai",
+          },
+        ],
+      },
+    ],
+    takeaway: "Each of today's results comes with boundaries worth checking: which notes were reviewed, which road and conditions a truck is built for, which users answered a survey, and what a regulator has and has not yet decided.",
+  },
+  {
     date: "2026-12-14",
     title: "A new map of how cells pass signals, AI math proofs that still need human eyes, and what Texas found when it checked its data centers",
     summary: "Four AI stories with the science explained: DeepMind's AlphaFold Kinome map of cell signals, OpenAI's math proofs that pass computer checks but still need human review, the Texas grid operator's data center audit, and the UK's draft voluntary AI safety practices.",
