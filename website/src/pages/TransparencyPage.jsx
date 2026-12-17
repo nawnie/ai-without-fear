@@ -40,6 +40,12 @@ export default function TransparencyPage() {
           <div className="coop-prose"><p>The interest form builds an email draft in your browser. It does not send the fields to an application database, create a public profile, or subscribe you to a mailing list.</p><p>If you open the draft in an email app or copy and send it, the message goes through your email provider to the contact below. The site host may process ordinary request and usage information; the form does not add tracking or transmit its draft fields to the host.</p><p><a href={makeContactHref('AI Without Fear program or privacy question')}>{contactEmail}</a></p><p>Use that address for a program question, a correction, or a request concerning an inquiry you already sent.</p></div>
         </div>
       </section>
+      <section className="page-section" aria-labelledby="how-we-use-ai">
+        <div className="shell editorial-split">
+          <div className="section-label"><p className="page-eyebrow">Editorial method</p><h2 id="how-we-use-ai">How we use AI</h2></div>
+          <div className="coop-prose"><p>AI helps write the briefs here, much like research once meant checking several sites and sources. We use more than one AI model, and when a story involves the company behind one model, a different model checks it. Then I read every brief, check it against the sources and decide what goes live. My job has shifted from writing every word to editing and fact-checking. If you spot a mistake, tell me and I’ll fix it.</p></div>
+        </div>
+      </section>
     </>
   )
 }
