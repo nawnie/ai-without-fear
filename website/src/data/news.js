@@ -5,6 +5,75 @@
 
 export const newsBriefs = [
   {
+    date: "2026-12-17",
+    title: "Who checks the AI? New research and a papal message on oversight in medicine and military decisions",
+    summary: "Four AI stories with the science explained: an ARPA-H award for a system that checks a heart-failure AI's advice in real time, a preprint on how AI suggestions affect medical coders, the Rad-Halo test set for errors in radiology summaries, and Pope Leo XIV's message on military AI.",
+    intro: "Today's stories look at who checks AI's work: a funded project to supervise a clinical AI, a study of how AI suggestions influence medical coders, a new test set for errors in radiology summaries, and a papal message on military AI. Each one comes with limits on what it shows.",
+    stories: [
+      {
+        id: "arpa-h-heart-ai",
+        tag: "Medicine",
+        headline: "Using AI to monitor AI",
+        happened: "On December 14, Harvard Medical School announced an award of up to $5.4 million from ARPA-H, the U.S. government's health research agency, to a Harvard Medical School team led by biomedical informatics researcher Arjun (Raj) Manrai. The team is collaborating with researchers at Anthropic and UC San Diego Health to develop a system that checks AI-generated heart failure treatment recommendations in real time. The award is one piece of ARPA-H's ADVOCATE program, which has up to $62.7 million over four years spread across several institutions. The project is expected to run 39 months.",
+        science: "The larger system, being developed by other teams, would make care recommendations. The Harvard team's job is a second layer that checks those recommendations as they are made. That checker is to be guided by a written \"clinical constitution\": a set of stated values and goals the system is trained to follow, an approach known as constitutional AI. A rough comparison is an experienced clinician reviewing a colleague's orders, except that the review has to happen while the patient conversation is still going on. Manrai described the challenge as \"catching problems fast enough to matter.\" The team is also responsible for working with the FDA on the path to approval.",
+        matters: "Most discussion of medical AI asks whether a tool is accurate. This project treats ongoing supervision as its own engineering problem, funded and planned from the start, rather than something added after a system is built.",
+        notMean: "The project remains in development, and clinical effectiveness has yet to be demonstrated. No system is in use with patients. The announcement reports no test results, no patient numbers and no description of how safety will be measured. FDA authorization is a goal of the program, not something that has happened.",
+        sources: [
+          {
+            label: "Harvard Medical School announcement",
+            url: "https://hms.harvard.edu/news/arpa-h-awards-54-million-ensure-safety-clinical-ai-agent-heart-failure",
+          },
+        ],
+      },
+      {
+        id: "ai-coding-suggestions",
+        tag: "Health records",
+        headline: "How AI suggestions influence medical coders",
+        happened: "A preprint posted December 15 on medRxiv tested how an AI-generated list of suggested diagnosis codes affected professional medical coders. It has not been peer reviewed. Seven certified coders each reviewed the same 50 home health charts. For every chart, four coders worked without help and three worked with the AI's list, chosen at random. Coders with the list were more likely to select codes the AI suggested, including some the charts did not support, and showed no clear improvement in finding valid codes the AI missed.",
+        science: "Medical coders turn a patient's chart into standard ICD-10 codes, which are used for billing and health records. Here, an assisted-coding system produced a list of candidate codes. Expert reviewers, who did not know which coders had help, then judged which codes the charts actually supported, in a sample of 421 chart-code pairs from 20 charts. When a supported code was on the AI's list, assisted coders picked it 78.1% of the time, compared with 67.1% for unaided coders. When a supported code was missing from the list, the two groups picked it at about the same rate (55.7% and 53.9%), a difference too small to separate from chance. The list itself left out 67 of 237 codes the reviewers judged clearly supported (28.3%). In a smaller exploratory sample of 43 pairs, coders with the list also picked more listed codes that reviewers judged not documented (49.2% versus 32.0%).",
+        matters: "The study shows a pattern worth knowing in any job that uses AI suggestions: people tend to accept what is on the list, and the list does not prompt them to look for what is missing. A suggestion tool can raise how often people pick the right listed items while leaving gaps where the tool itself was incomplete.",
+        notMean: "The authors call the difference between on-list and off-list effects inconclusive. The expert review covered only 20 charts, the finding about undocumented codes is exploratory, and the study looked only at home health charts. Two of the four authors co-founded the company that runs the coding system and hold equity in it, and one of them designed the study with a co-author and performed the analysis. The company also employs the participating coders and supplied the data. The authors state the company had no role in the decision to publish. The study does not show that AI coding tools in general help or harm.",
+        sources: [
+          {
+            label: "medRxiv preprint: AI assistance increases selection of suggested ICD-10 codes without demonstrating improved recovery of omitted codes",
+            url: "https://www.medrxiv.org/content/10.64898/2026.12.14.26370446v1",
+          },
+        ],
+      },
+      {
+        id: "rad-halo",
+        tag: "Radiology",
+        headline: "A new benchmark for detecting AI errors",
+        happened: "On December 15, researchers including Akshay Chaudhari and Curtis Langlotz released Rad-Halo on PhysioNet, a repository for health research data. It contains 300 radiology reports, each with a short summary section called the impression, annotated for two kinds of mistakes: statements the report's findings do not support, and important findings left out.",
+        science: "A radiology report has a findings section, which lists what was seen, and an impression, which sums up what matters. For 250 reports, the impression was written by one of five language models (Gemini 2.5 Flash, Claude Sonnet 4.5, Llama 3.1 8B, Ministral 3 3B and Qwen 3 1.7B, 50 reports each). The other 50 kept the impression the original radiologist wrote. Radiology residents, who did not know which source wrote each impression, marked every sentence, and an attending radiologist settled 314 sentences where they disagreed. A sentence counted as a hallucination if it stated something the findings did not support, and as an omission if an important finding never made it into the impression. Across all 300 impressions, both AI-written and human-written, 323 of 1,172 impression sentences (27.6%) were labeled hallucinations. In the human-written impressions alone, 32 of 163 sentences were labeled unsupported. Of 3,704 findings sentences, 87 (2.3%) were labeled omissions.",
+        matters: "A benchmark like this gives developers and hospitals a shared way to test whether a tool, or an automatic checker, can spot these specific errors. It also shows that human-written summaries are not a perfect reference.",
+        notMean: "The 27.6% figure is not a real-world error rate. The researchers deliberately selected reports that were more likely to contain errors, which limits how broadly that figure can be applied. The data comes from one institution, covers text only and does not grade how serious each error is. The release does not rank the five models against each other. Access requires credentialed approval and training.",
+        sources: [
+          {
+            label: "Rad-Halo on PhysioNet",
+            url: "https://physionet.org/content/rad-halo/",
+          },
+        ],
+      },
+      {
+        id: "pope-military-ai",
+        tag: "Policy",
+        headline: "Pope Leo XIV addresses military AI",
+        happened: "On December 15, the Vatican released Pope Leo XIV's message for the World Day of Peace on January 1, 2027, titled \"Disarming Technology, Serving Peace: Politics as Preventive Responsibility.\" It supports international efforts to prohibit lethal autonomous weapons and calls for binding international agreements on military AI that include ways to verify compliance.",
+        science: "An autonomous weapon is one that can select and strike a target without a person approving each attack. The message's main argument is about responsibility: when a machine makes a lethal decision, it can become hard to trace who was accountable. It also points to faster decision cycles that leave less time for human judgment, the risk that misread data could escalate a conflict, and an arms race driven by fear of what rivals might build. It says rules should cover large private technology and finance companies as well as governments, since no single country can regulate companies that operate worldwide.",
+        matters: "The message adds a prominent voice to a long-running international debate over how much human control weapons should require. It names specific mechanisms, such as verification, oversight and traceability, that readers can use to compare different policy proposals.",
+        notMean: "The message represents a policy position and carries no independent legal authority over governments. It is not a law or treaty. It does not describe a specific weapon system or report new facts about how AI is being used in current conflicts.",
+        sources: [
+          {
+            label: "Vatican News coverage of the message",
+            url: "https://www.vaticannews.va/en/pope/news/2026-12/peace-message-politics-must-disarm-technology-to-serve-peace.html",
+          },
+        ],
+      },
+    ],
+    takeaway: "All four stories raise a common question. When AI influences a decision, who checks its work, how are mistakes identified, and who remains responsible for the outcome?",
+  },
+  {
     date: "2026-12-15",
     title: "What clinicians found when an AI drafted their notes, a daily truck run with no one in the cab, and who decides which AI helpers can use WhatsApp",
     summary: "Four AI stories with the science explained: a Norwegian hospital study of errors in AI-drafted clinic notes, Kodiak's daily driverless truck route from Dallas to Houston, the UK competition regulator's interim order on AI agents in WhatsApp, and Anthropic's survey of 490,074 Claude users.",
