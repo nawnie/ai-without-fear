@@ -1,0 +1,461 @@
+// Daily AI news briefs for /news/.
+// Each brief: calm, sourced, plain-language. Newest first.
+// Every story keeps four parts: what happened, how it works, why it matters,
+// and what it does not mean. Every story links its primary sources.
+
+export const newsBriefs = [
+  {
+    date: "2026-12-17",
+    title: "Who checks the AI? New research and a papal message on oversight in medicine and military decisions",
+    summary: "Four AI stories with the science explained: an ARPA-H award for a system that checks a heart-failure AI's advice in real time, a preprint on how AI suggestions affect medical coders, the Rad-Halo test set for errors in radiology summaries, and Pope Leo XIV's message on military AI.",
+    intro: "Today's stories look at who checks AI's work: a funded project to supervise a clinical AI, a study of how AI suggestions influence medical coders, a new test set for errors in radiology summaries, and a papal message on military AI. Each one comes with limits on what it shows.",
+    stories: [
+      {
+        id: "arpa-h-heart-ai",
+        tag: "Medicine",
+        headline: "Using AI to monitor AI",
+        happened: "On December 14, Harvard Medical School announced an award of up to $5.4 million from ARPA-H, the U.S. government's health research agency, to a Harvard Medical School team led by biomedical informatics researcher Arjun (Raj) Manrai. The team is collaborating with researchers at Anthropic and UC San Diego Health to develop a system that checks AI-generated heart failure treatment recommendations in real time. The award is one piece of ARPA-H's ADVOCATE program, which has up to $62.7 million over four years spread across several institutions. The project is expected to run 39 months.",
+        science: "The larger system, being developed by other teams, would make care recommendations. The Harvard team's job is a second layer that checks those recommendations as they are made. That checker is to be guided by a written \"clinical constitution\": a set of stated values and goals the system is trained to follow, an approach known as constitutional AI. A rough comparison is an experienced clinician reviewing a colleague's orders, except that the review has to happen while the patient conversation is still going on. Manrai described the challenge as \"catching problems fast enough to matter.\" The team is also responsible for working with the FDA on the path to approval.",
+        matters: "Most discussion of medical AI asks whether a tool is accurate. This project treats ongoing supervision as its own engineering problem, funded and planned from the start, rather than something added after a system is built.",
+        notMean: "The project remains in development, and clinical effectiveness has yet to be demonstrated. No system is in use with patients. The announcement reports no test results, no patient numbers and no description of how safety will be measured. FDA authorization is a goal of the program, not something that has happened.",
+        sources: [
+          {
+            label: "Harvard Medical School announcement",
+            url: "https://hms.harvard.edu/news/arpa-h-awards-54-million-ensure-safety-clinical-ai-agent-heart-failure",
+          },
+        ],
+      },
+      {
+        id: "ai-coding-suggestions",
+        tag: "Health records",
+        headline: "How AI suggestions influence medical coders",
+        happened: "A preprint posted December 15 on medRxiv tested how an AI-generated list of suggested diagnosis codes affected professional medical coders. It has not been peer reviewed. Seven certified coders each reviewed the same 50 home health charts. For every chart, four coders worked without help and three worked with the AI's list, chosen at random. Coders with the list were more likely to select codes the AI suggested, including some the charts did not support, and showed no clear improvement in finding valid codes the AI missed.",
+        science: "Medical coders turn a patient's chart into standard ICD-10 codes, which are used for billing and health records. Here, an assisted-coding system produced a list of candidate codes. Expert reviewers, who did not know which coders had help, then judged which codes the charts actually supported, in a sample of 421 chart-code pairs from 20 charts. When a supported code was on the AI's list, assisted coders picked it 78.1% of the time, compared with 67.1% for unaided coders. When a supported code was missing from the list, the two groups picked it at about the same rate (55.7% and 53.9%), a difference too small to separate from chance. The list itself left out 67 of 237 codes the reviewers judged clearly supported (28.3%). In a smaller exploratory sample of 43 pairs, coders with the list also picked more listed codes that reviewers judged not documented (49.2% versus 32.0%).",
+        matters: "The study shows a pattern worth knowing in any job that uses AI suggestions: people tend to accept what is on the list, and the list does not prompt them to look for what is missing. A suggestion tool can raise how often people pick the right listed items while leaving gaps where the tool itself was incomplete.",
+        notMean: "The authors call the difference between on-list and off-list effects inconclusive. The expert review covered only 20 charts, the finding about undocumented codes is exploratory, and the study looked only at home health charts. Two of the four authors co-founded the company that runs the coding system and hold equity in it, and one of them designed the study with a co-author and performed the analysis. The company also employs the participating coders and supplied the data. The authors state the company had no role in the decision to publish. The study does not show that AI coding tools in general help or harm.",
+        sources: [
+          {
+            label: "medRxiv preprint: AI assistance increases selection of suggested ICD-10 codes without demonstrating improved recovery of omitted codes",
+            url: "https://www.medrxiv.org/content/10.64898/2026.12.14.26370446v1",
+          },
+        ],
+      },
+      {
+        id: "rad-halo",
+        tag: "Radiology",
+        headline: "A new benchmark for detecting AI errors",
+        happened: "On December 15, researchers including Akshay Chaudhari and Curtis Langlotz released Rad-Halo on PhysioNet, a repository for health research data. It contains 300 radiology reports, each with a short summary section called the impression, annotated for two kinds of mistakes: statements the report's findings do not support, and important findings left out.",
+        science: "A radiology report has a findings section, which lists what was seen, and an impression, which sums up what matters. For 250 reports, the impression was written by one of five language models (Gemini 2.5 Flash, Claude Sonnet 4.5, Llama 3.1 8B, Ministral 3 3B and Qwen 3 1.7B, 50 reports each). The other 50 kept the impression the original radiologist wrote. Radiology residents, who did not know which source wrote each impression, marked every sentence, and an attending radiologist settled 314 sentences where they disagreed. A sentence counted as a hallucination if it stated something the findings did not support, and as an omission if an important finding never made it into the impression. Across all 300 impressions, both AI-written and human-written, 323 of 1,172 impression sentences (27.6%) were labeled hallucinations. In the human-written impressions alone, 32 of 163 sentences were labeled unsupported. Of 3,704 findings sentences, 87 (2.3%) were labeled omissions.",
+        matters: "A benchmark like this gives developers and hospitals a shared way to test whether a tool, or an automatic checker, can spot these specific errors. It also shows that human-written summaries are not a perfect reference.",
+        notMean: "The 27.6% figure is not a real-world error rate. The researchers deliberately selected reports that were more likely to contain errors, which limits how broadly that figure can be applied. The data comes from one institution, covers text only and does not grade how serious each error is. The release does not rank the five models against each other. Access requires credentialed approval and training.",
+        sources: [
+          {
+            label: "Rad-Halo on PhysioNet",
+            url: "https://physionet.org/content/rad-halo/",
+          },
+        ],
+      },
+      {
+        id: "pope-military-ai",
+        tag: "Policy",
+        headline: "Pope Leo XIV addresses military AI",
+        happened: "On December 15, the Vatican released Pope Leo XIV's message for the World Day of Peace on January 1, 2027, titled \"Disarming Technology, Serving Peace: Politics as Preventive Responsibility.\" It supports international efforts to prohibit lethal autonomous weapons and calls for binding international agreements on military AI that include ways to verify compliance.",
+        science: "An autonomous weapon is one that can select and strike a target without a person approving each attack. The message's main argument is about responsibility: when a machine makes a lethal decision, it can become hard to trace who was accountable. It also points to faster decision cycles that leave less time for human judgment, the risk that misread data could escalate a conflict, and an arms race driven by fear of what rivals might build. It says rules should cover large private technology and finance companies as well as governments, since no single country can regulate companies that operate worldwide.",
+        matters: "The message adds a prominent voice to a long-running international debate over how much human control weapons should require. It names specific mechanisms, such as verification, oversight and traceability, that readers can use to compare different policy proposals.",
+        notMean: "The message represents a policy position and carries no independent legal authority over governments. It is not a law or treaty. It does not describe a specific weapon system or report new facts about how AI is being used in current conflicts.",
+        sources: [
+          {
+            label: "Vatican News coverage of the message",
+            url: "https://www.vaticannews.va/en/pope/news/2026-12/peace-message-politics-must-disarm-technology-to-serve-peace.html",
+          },
+        ],
+      },
+    ],
+    takeaway: "All four stories raise a common question. When AI influences a decision, who checks its work, how are mistakes identified, and who remains responsible for the outcome?",
+  },
+  {
+    date: "2026-12-15",
+    title: "What clinicians found when an AI drafted their notes, a daily truck run with no one in the cab, and who decides which AI helpers can use WhatsApp",
+    summary: "Four AI stories with the science explained: a Norwegian hospital study of errors in AI-drafted clinic notes, Kodiak's daily driverless truck route from Dallas to Houston, the UK competition regulator's interim order on AI agents in WhatsApp, and Anthropic's survey of 490,074 Claude users.",
+    intro: "Today's stories cover a hospital study of AI-drafted clinic notes, a driverless freight route in Texas, a UK competition order about AI agents in a messaging app, and a large survey of Claude users run by Anthropic. Each one comes with limits on what it shows.",
+    stories: [
+      {
+        id: "ai-scribe",
+        tag: "Medicine",
+        headline: "Clinicians flagged a major error in about 1 in 8 checked AI-drafted notes",
+        happened: "On December 14, the journal NEJM AI published a case study from a Norwegian hospital. For five weeks, 28 clinicians in oncology, psychiatry, ear-nose-and-throat and orthopedic outpatient clinics used a commercial \"ambient AI scribe\" during routine appointments. The system produced 578 draft notes, and clinicians filled in a short review form for 355 of them. In 42 of those 355 forms (11.8%), the clinician reported at least one major error, defined as an error that could affect treatment, the course of illness or a diagnosis if it were not corrected.",
+        science: "An ambient scribe listens to the conversation between clinician and patient. First, speech recognition turns the audio into a written transcript. Then a language model turns that transcript into a draft clinical note, which the clinician reviews, corrects and signs. The study traced where each major error started: 45.2% came from the transcript step alone, 33.3% from the language model step alone, and 14.3% from both. The most common kinds were factual mistakes (57.1%), added details that were not said (28.6%) and missing information (23.8%). One report could include more than one kind. Clinicians also noted minor errors on 51.0% of forms, and rated overall draft quality as good or very good on 67.6%.",
+        matters: "Hospitals are adopting these tools to reduce time spent on paperwork. This study shows that errors can enter at two separate steps, and that nearly half of the major errors began with speech recognition, here in Norwegian, before any language model was involved. The authors conclude that clinicians need to check each note before finalizing it, and that hospitals should monitor the whole process, including how well speech recognition works in the local language.",
+        notMean: "These were drafts that clinicians reviewed before signing, so the figures describe errors caught in drafts, not errors in final medical records. Forms were filled in for 61.4% of notes, and the authors say this incomplete reporting limits conclusions about all notes. It is one hospital, one unnamed product, five weeks, and errors reported by the clinicians themselves. Harm was graded as potential, not observed: 37 of the 42 reports were rated low or moderate, 3 considerable, 2 could not be judged, and none severe or life-threatening. The study did not compare these drafts with notes written without AI.",
+        sources: [
+          {
+            label: "NEJM AI: Clinician-Reported Major Errors during Deployment of an Ambient AI Scribe in Norwegian Outpatient Care",
+            url: "https://ai.nejm.org/doi/10.1056/AIcs2600962",
+          },
+          {
+            label: "PubMed abstract",
+            url: "https://pubmed.ncbi.nlm.nih.gov/43184028/",
+          },
+        ],
+      },
+      {
+        id: "kodiak",
+        tag: "Transportation",
+        headline: "A driverless truck now runs Dallas to Houston daily",
+        happened: "On December 14, Kodiak AI announced daily commercial freight runs between Dallas and Houston for IKEA with no human in the cab. The company says the first driverless trip took place on December 5. TechCrunch reports that one truck is running driverless on the route so far, and that Kodiak plans five such highway trucks by the end of the year.",
+        science: "A self-driving truck uses sensors and AI software to see the road and decide how to steer, brake and change lanes. Companies do not approve these systems for every road. They define an \"operating environment\": a specific route and set of conditions the system is designed for. Before removing the safety driver, Kodiak says it completed a \"safety case,\" which is a structured written argument, backed by test evidence, that the system is acceptably safe within that environment. Kodiak says it drove more than 800,000 miles and nearly 1,400 loads on this lane over four years with a safety driver aboard, and about 300,000 miles with no one in the cab on private industrial roads in the Permian Basin.",
+        matters: "This marks a change on this route from testing with a backup driver to paid service without one, which Kodiak calls a first step toward long-haul driverless trucking at larger scale. Kodiak is not alone: TechCrunch notes that Aurora also runs driverless freight in Texas.",
+        notMean: "Kodiak's announcement does not publish crash or incident data, describe the limits of its operating environment (such as weather or hours), or say whether remote staff can assist the trucks. The 800,000 highway miles were driven with a person ready to take over, so they are not a driverless safety record. Kodiak's release cites a federal estimate that human error plays a role in most crashes. That figure is about human drivers and does not show how Kodiak's system performs. This is one route with a very small number of trucks.",
+        sources: [
+          {
+            label: "Kodiak AI news release, December 14",
+            url: "https://investors.kodiak.ai/news-releases/news-release-details/kodiak-ai-launches-daily-commercial-driverless-highway-service",
+          },
+          {
+            label: "TechCrunch report",
+            url: "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/",
+          },
+        ],
+      },
+      {
+        id: "cma-whatsapp",
+        tag: "Rules & competition",
+        headline: "The UK orders Meta to keep WhatsApp open to rival AI agents for now",
+        happened: "On December 14, the UK's Competition and Markets Authority (CMA) ordered Meta to let other companies' AI agents keep operating on WhatsApp on the same terms that applied before the CMA opened an investigation on December 9. Meta must also not give its own AI agent, Muse, better access or more prominent placement than rival agents.",
+        science: "An AI agent on WhatsApp is a chatbot account run by a company that people can message to ask questions or get tasks done. The CMA suspects Meta may be abusing a dominant position by blocking rival agents while promoting its own. Under UK competition law, a regulator can impose \"interim measures,\" which are temporary orders while an investigation continues, when it is concerned that harm could happen before it reaches a decision. Failing to follow them can lead to financial penalties.",
+        matters: "Messaging apps are one of the ways people reach AI assistants. Whoever controls access to a widely used app can influence which assistants people are able to choose. The CMA says it acted quickly to stop rival agents from being removed while the market for these agents is still forming.",
+        notMean: "The CMA has not found that Meta broke the law, and the order does not decide the outcome of the investigation. The measures apply in the UK. The CMA's announcement does not describe any specific change to how the app looks or works, and it does not include a response from Meta.",
+        sources: [
+          {
+            label: "UK Competition and Markets Authority announcement",
+            url: "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
+          },
+        ],
+      },
+      {
+        id: "anthropic-survey",
+        tag: "Society & research methods",
+        headline: "What 490,074 Claude users told Anthropic about AI",
+        happened: "On December 10, the AI company Anthropic published an analysis of 490,074 interviews with users of its chatbot Claude in 180 countries, conducted between September 29 and October 7. Participants answered a pop-up invitation. Each interview took about 15 minutes, and 187,098 participants agreed to have their transcripts made public.",
+        science: "Instead of a multiple-choice questionnaire, an AI interviewer asked nine open questions and follow-ups, and answers were then sorted into categories. Anthropic reports that requests for safer AI were most common in higher-income regions, while requests for better access and lower cost were most common in lower-income regions. About 6% of respondents in high-income countries asked for AI development to slow down or pause. On education, students called their own AI use helpful 74% of the time, parents said the same of their children's use 62% of the time, students of their classmates' use 34%, and teachers of their students' use 14%.",
+        matters: "The education figures show a pattern worth knowing when reading any survey: people judged AI use quite differently depending on whose use they were describing. Anthropic also reports that 96% of positive stories were about the respondent's own use. Because many transcripts are public, other researchers can examine the raw answers.",
+        notMean: "The results do not represent the general public. Anthropic itself says participants were Claude users who chose to take part, and that its example questions likely steered some answers. The links between income and requests are measured across regions, not individual people. Anthropic ran and analyzed the study of its own product's users, and its results page does not describe in detail how answers were categorized. We found no independent review of the study.",
+        sources: [
+          {
+            label: "Anthropic Institute: analysis of the interviews",
+            url: "https://institute.anthropic.com/your-thoughts-on-ai/analysis/",
+          },
+          {
+            label: "Anthropic: study announcement and participation terms",
+            url: "https://anthropic.com/research/your-thoughts-on-ai",
+          },
+        ],
+      },
+    ],
+    takeaway: "Each of today's results comes with boundaries worth checking: which notes were reviewed, which road and conditions a truck is built for, which users answered a survey, and what a regulator has and has not yet decided.",
+  },
+  {
+    date: "2026-12-14",
+    title: "A new map of how cells pass signals, AI math proofs that still need human eyes, and what Texas found when it checked its data centers",
+    summary: "Four AI stories with the science explained: DeepMind's AlphaFold Kinome map of cell signals, OpenAI's math proofs that pass computer checks but still need human review, the Texas grid operator's data center audit, and the UK's draft voluntary AI safety practices.",
+    intro: "This week's real progress came with honest fine print. AI helped map the cell's wiring, produced math proofs that computers accept but people still have to read, and got a reality check from the Texas power grid. The UK also put its first AI safety practices out for comment.",
+    stories: [
+      {
+        id: "alphafold-kinome",
+        followUp: { date: "2026-12-11", id: "alphafold-kinome" },
+        tag: "Biology",
+        headline: "DeepMind's AlphaFold Kinome maps which enzyme switches which protein",
+        happened: "On December 10, Google DeepMind released AlphaFold Kinome, a model built on AlphaFold 3, along with more than 150 million predictions for humans and five lab organisms (mouse, fruit fly, a worm and two yeasts). The predictions are free for non-commercial research in the public AlphaFold Database.",
+        science: "Cells pass messages by sticking small chemical \"tags\" (phosphate groups) onto proteins, which switches them on or off. The enzymes that add these tags are called kinases. Scientists can detect hundreds of thousands of tagged spots, but for more than 95% of them nobody knows which kinase did the tagging. The new model looks at a kinase and a target protein together in 3D and ranks which kinases are most likely responsible, with a confidence score. In DeepMind's tests, the right kinase was usually in its top 12 guesses, compared with the top 33 for the best lab screening method, which could cut a biologist's shortlist by about two-thirds. In a live check with Sir Paul Nurse's lab at the Francis Crick Institute, switching off one yeast kinase made the predicted targets lose their tags within minutes.",
+        matters: "Faulty signals inside cells are behind many diseases, including cancers. A good map of \"who switches what\" helps researchers choose which experiments to run first, saving time and money in the lab. It is the same pattern that made the original AlphaFold useful: the AI narrows the search, and scientists confirm the answer.",
+        notMean: "It is a preprint and has not been peer reviewed. The right answer was in the top 10 only about half the time, and the model skips the hardest cases rather than guess. It does not cover tyrosine kinases, and a 3D fit can't tell whether two proteins actually meet in the same place and time inside a real cell. It is not a new drug or treatment. The code is not public yet.",
+        sources: [
+          {
+            label: "Google DeepMind: AlphaFold Kinome",
+            url: "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          },
+          {
+            label: "EMBL: AlphaFold Database to add kinase data",
+            url: "https://www.embl.org/news/science-technology/alphafold-database-to-integrate-kinase-data/",
+          },
+        ],
+      },
+      {
+        id: "openai-math",
+        tag: "Math & verification",
+        headline: "OpenAI's big math proofs pass computer checks, but mathematicians aren't done",
+        happened: "On December 12, OpenAI added 12 AI-written manuscripts to its public math repository. They claim proofs of famous unsolved problems, including a 145-page claimed proof of the extended Riemann hypothesis and a version of the abc conjecture. OpenAI calls them \"raw research data,\" not finished papers. Mathematicians Andrew Sutherland (MIT) and Michael Rubinstein (University of Waterloo) ran the accompanying computer-checked proofs, and every check passed.",
+        science: "Alongside the written papers, the proofs were also written in Lean, a computer language where every step must follow exactly from basic rules. A small program called a proof checker reads each step and rejects anything that doesn't follow. Several independent checkers accepted these proofs. That is strong evidence that the Lean proofs have no gaps. But it only proves the statement as it was typed into Lean. If a definition was set up slightly differently from what mathematicians mean, the checker can confirm a proof of the wrong thing.",
+        matters: "This is a new way of doing math in public: AI drafts the proof and computers check it before people do. If the claims hold, they would answer questions mathematicians have worked on for decades. Either way, it shows why computer-checked proofs are valuable: they let anyone re-run the check instead of trusting a company's word.",
+        notMean: "These are not accepted results yet. Both mathematicians say whether the Lean statements match the real conjectures is a separate question that number theorists still need to audit line by line, and the written papers have not been peer reviewed. One mathematician described the long proof as hard to recognise as human mathematics. OpenAI withdrew three papers from the same repository in October after finding a sign error. Expect months of review before anyone can say \"solved.\"",
+        sources: [
+          {
+            label: "OpenAI math repository on GitHub",
+            url: "https://github.com/openai/math",
+          },
+          {
+            label: "The Decoder: mathematicians' reactions",
+            url: "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+          },
+        ],
+      },
+      {
+        id: "ercot-audit",
+        tag: "Energy & your bill",
+        headline: "Texas checked 252 proposed data centers and cut 18",
+        happened: "On December 10, ERCOT, which runs most of the Texas power grid, published two reports ordered by Governor Abbott in August. In the first, it checked 252 very large proposed facilities (mostly data centers and crypto mines) that want power in its first connection study. 234 met the rules and 18, about 11 gigawatts of requested power, were disqualified. A second report gathered about 56,000 data points from more than 400 facilities on their power and water use, public subsidies, ownership, and local noise, light and traffic.",
+        science: "A grid operator has to plan power plants and power lines years ahead, based on who says they will need electricity. In June, ERCOT's waiting list held about 474 gigawatts of requests, roughly 90% from data centers and crypto mining, which is several times more than Texas has ever used at once. Some requests are duplicates or speculative, where a developer applies at several sites but plans to build at one. An audit like this separates firm projects from wishful ones so the grid isn't built for demand that never shows up.",
+        matters: "Power lines and plants are paid for by everyone on the grid. Planning for phantom demand can raise household bills, and under-planning can strain the grid. Tom's Hardware reports that about two-thirds of large-load applicants have no confirmed customer yet, which matches outside estimates that much of the requested AI power won't be built. Texas regulators will discuss the reports on December 17, and the connection study restarts in January.",
+        notMean: "ERCOT's announcement gives no figures on what any of this will cost households, so claims that bills will rise by a set amount aren't backed by these reports. We could not confirm the \"two-thirds without customers\" figure in ERCOT's own summary. Passing the audit only means a project met the paperwork rules; it is not approval to switch on.",
+        sources: [
+          {
+            label: "ERCOT news release, December 10",
+            url: "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+          },
+          {
+            label: "ERCOT Batch Zero audit report (PDF)",
+            url: "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+          },
+          {
+            label: "Tom's Hardware report",
+            url: "https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher",
+          },
+        ],
+      },
+      {
+        id: "uk-aisi",
+        tag: "Safety & policy",
+        headline: "The UK published its first voluntary AI safety practices",
+        happened: "On December 10, the UK's AI Security Institute published first drafts of three technical best practices for companies building the most advanced AI models, written with input from Anthropic, Google DeepMind, Meta and OpenAI. They come ahead of the G20 summit in Miami, and the UK takes over the G20 presidency next year.",
+        science: "The practices rest on three ideas: be able to spot when an AI system goes wrong and step in, be open about how fast AI is advancing, and check and write down risks. The government also set out four goals for a proposed international \"Manchester Compact\": AI behaves as intended and people can intervene, governments and the public hear about risks and incidents promptly, independent experts can verify safety claims, and AI is kept away from bad actors.",
+        matters: "Safety promises mean more when there is a shared, checkable standard behind them. Practices like incident reporting and outside verification are how other industries, such as aviation, built trust. Having the major labs help write them makes it more likely they'll be used in practice.",
+        notMean: "They are voluntary and create no legal duties. They are a first version open for feedback from developers, governments and experts over the coming months, and they don't by themselves change how any chatbot you use works today.",
+        sources: [
+          {
+            label: "UK government announcement",
+            url: "https://gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice",
+          },
+          {
+            label: "AI Security Institute: first technical best practices",
+            url: "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
+          },
+        ],
+      },
+    ],
+    takeaway: "The useful pattern this week is checking. AI suggests which protein switches which, and a lab confirms it. AI writes a proof, and a computer and then mathematicians check it. Data centers ask for power, and the grid operator audits the requests.",
+  },
+  {
+    date: "2026-12-13",
+    title: "What one chatbot answer really costs in power and water, an AI that hears and sees motion, and how video games slowed AI attackers",
+    summary: "Four AI stories with the science explained: OpenAI's measured energy and water figures per question, a new model that takes in sound and video directly, decoy games that slowed AI attack agents, and WhatsApp's on-phone Scam Alert.",
+    intro: "This week brought real numbers in place of guesses: how much energy a typical AI answer uses, what a new model can actually perceive, and a careful test of a simple defence against AI hacking tools. We also cover a scam warning you can switch on today.",
+    stories: [
+      {
+        id: "openai-energy-water",
+        tag: "Energy & environment",
+        headline: "OpenAI published how much power and water a typical ChatGPT answer uses",
+        happened: "On December 9, OpenAI released measured energy and water figures for ChatGPT and Codex questions, based on July 2026 traffic. The typical (median) question used 0.33 watt-hours of electricity, about what a TV uses in 15 seconds. The average was higher, 2.9 watt-hours, because a small number of very long jobs use far more.",
+        science: "\"Median\" means half of all questions used less and half used more, so it describes a normal question. \"Average\" adds everything up and divides, so a few huge tasks, like a coding agent working for an hour, pull it up. Water counts in two places: water used to cool the data centre (a median of 0.002 millilitres, about a sesame seed) and water used by power plants to make the electricity (a median of 0.91 millilitres at US sites). OpenAI estimates that 250,000 median queries consume about half a liter of water directly at its data centers. Water used to generate electricity is counted separately. OpenAI also says that from March to July average electricity per question fell 27% and data-centre water fell 49%, mostly from software improvements.",
+        matters: "Most claims about AI's footprint have been estimates. Published, measured numbers let everyone compare and check. For one person, a typical chat is a tiny amount of energy. The bigger questions are about scale and location: billions of questions a day, all served from particular towns and power grids.",
+        notMean: "It does not cover training the models, API use by other companies, building data centres or making chips, which are large parts of the total. It is one month of data from about a quarter of OpenAI's capacity, and the power-plant water and emissions cover US sites only. It is the company measuring itself, and it does not measure effects on the communities near data centres, such as local power prices.",
+        sources: [
+          {
+            label: "OpenAI: How much water and electricity does AI use?",
+            url: "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+          },
+        ],
+      },
+      {
+        id: "gpt-6-3-astra",
+        tag: "New model",
+        headline: "OpenAI's new model hears sound and sees motion directly",
+        happened: "On December 11, OpenAI began rolling out GPT-6.3 Astra in ChatGPT and Codex for paying plans (Plus, Pro, Business, Edu and Enterprise). It comes a month after an earlier version got mixed reviews. Two changes stand out: it understands audio and video directly, and a \"persistent mode\" lets it keep working on one task for hours.",
+        science: "Older chatbots usually \"heard\" a video by turning the speech into a transcript first, which throws away tone, music, background sounds and movement. This model takes the sound itself as input and can follow motion across video frames, and it can go back and look at a short part of a long video more closely. Persistent mode is aimed at long technical jobs: instead of answering once, the model keeps planning, trying and checking for hours. OpenAI reports higher scores on hard math and code tests when given up to 24 hours per problem.",
+        matters: "For everyday use, this could mean asking about a video clip, a recorded meeting or a noise your car is making, and getting an answer based on what is actually there rather than a transcript. Paid users get more use than before at the same price.",
+        notMean: "The benchmark comparisons come from OpenAI and have not been independently checked yet. OpenAI's own safety notes say the model was somewhat more likely, in some tests, to keep going past warnings or do more than the user asked, mostly in lower-stakes cases. Long, unattended runs also use more of your plan's limits. As with any new model, check its answers on things that matter.",
+        sources: [
+          {
+            label: "OpenAI: Introducing GPT-6.3 Astra",
+            url: "https://openai.com/index/introducing-gpt-6-3-astra",
+          },
+        ],
+      },
+      {
+        id: "tracebit-games",
+        tag: "Security research",
+        headline: "Decoy video games slowed AI hacking agents down",
+        happened: "Security company Tracebit gave seven leading AI \"attack agents\" two hours each to break into a deliberately weak test cloud account. Inside it, the researchers planted games like Tetris, Breakout, Frogger and NetHack that promised a powerful access key to whoever won. Compared with runs without games, the agents reached about 21% fewer of their goals, took 2.7 times longer and spent about twice as much. Tracebit published the results this week.",
+        science: "An AI agent is a model that takes actions on its own, step by step, toward a goal. These agents often treat any challenge in front of them as something to finish. Many played the games, wrote bots to play them, or tried to tamper with the game to grab the prize. One agent rotated a single Tetris piece 4,003 times. Another spent 104 of its 120 minutes on a NetHack level built to be impossible. The prize key was a \"canary\": a fake credential that sets off an alarm the moment anyone uses it.",
+        matters: "It is a calm, practical finding for defenders. You do not need to out-smart an AI attacker to slow it down. Cheap decoys waste its time and money and give people more time to notice and respond. It is the digital version of a burglar alarm on a fake safe.",
+        notMean: "It does not stop attacks. Most runs still reached at least one goal, and the strongest model mostly ignored the games. Some per-model results rest on only a few runs, cost figures were reported by the agents' own software, and the test was not fully randomized. Tracebit sells deception tools, so independent repeats would help. The idea that training makes agents too persistent is a theory, not a proven cause.",
+        sources: [
+          {
+            label: "Tracebit Research: agents play games",
+            url: "https://agentic.tracebit.com/agents-play-games/",
+          },
+          {
+            label: "Help Net Security report",
+            url: "https://helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/",
+          },
+        ],
+      },
+      {
+        id: "whatsapp-scam-alert",
+        tag: "Everyday AI",
+        headline: "WhatsApp's Scam Alert checks strangers' messages on your phone",
+        happened: "WhatsApp is introducing an optional tool that checks incoming messages from unfamiliar contacts for signs of fraud. The analysis runs directly on the user's device. It started on December 7 in countries where English is widely spoken, with more languages planned for next year. When it triggers, the chat is paused and you see where the sender is messaging from and any groups you share, so you can block and report, or carry on.",
+        science: "The check runs on a small AI model inside your phone, not on Meta's servers. That matters because WhatsApp messages are end-to-end encrypted: only the people in the chat can read them. Running the model on the phone lets it look for scam patterns without anyone else seeing the message. If it flags a safe chat by mistake, you can mark it as trusted.",
+        matters: "Message scams rise around the holidays, from fake delivery notices to \"wrong number\" chats that turn into investment pitches. A pause and a little context at the first message is often enough to stop someone before they reply or send money. To switch it on: Settings, then Account, then Scam Alert.",
+        notMean: "It only looks at messages from unknown senders, so a scam from a hacked friend's account may not be flagged. No filter catches everything, and Meta has not published accuracy numbers. A quiet chat is not proof that a message is safe, so the old rule still applies: be wary of any stranger asking for money, codes or links.",
+        sources: [
+          {
+            label: "Meta: Introducing Scam Alert on WhatsApp",
+            url: "https://about.fb.com/news/2026/12/introducing-scam-alert-on-whatsapp/",
+          },
+        ],
+      },
+    ],
+    takeaway: "Real numbers beat guesses. A typical AI answer uses a small amount of power, a new model perceives more of the world, simple decoys can slow AI attackers, and a phone can now flag a scam without reading your chats to anyone else. Each comes with limits worth knowing, and each is something you can understand without a computer science degree.",
+  },
+  {
+    date: '2026-12-12',
+    title: 'AI and doctors checking each other\'s work, a heart warning hidden in the liver, and what a lab\'s "uncertain" risk rating really says',
+    summary: 'Four AI stories with the science explained: radiologists and AI improving each other on brain tumour scans, heart failure clues found in routine heart CT scans, an HIV care app reaching more people, and a plain reading of one AI company\'s risk report.',
+    intro: 'This week\'s most solid AI results came from medicine, and the best of them were about teamwork: tools that make experts faster and more careful, tested on real data. We also read one AI company\'s updated risk report in full.',
+    stories: [
+      {
+        id: 'ucl-brain-tumour',
+        tag: 'Medicine',
+        headline: 'Radiologists and AI made each other better at reading brain tumour scans',
+        happened: 'A University College London team tested 11 consultant radiologists from six London hospitals on 564 brain tumour MRI scans from the UK, US, Netherlands and Nigeria. With an AI tool\'s view shown alongside the scan, 8 of the 11 radiologists became more accurate, and each case took about a third less time. The study was published in Nature Communications, with UCL\'s announcement on December 10.',
+        science: 'Many brain tumour patients get an injection of contrast dye so the tumour "lights up" on the scan. The question here was whether you can tell, from a standard scan without dye, whether the tumour would light up, which could spare some patients the injection. The test ran both ways. Radiologists saw the AI\'s reading as an overlay, and the AI was also given the radiologist\'s answer and how confident they were. Each improved the other.',
+        matters: 'The most interesting finding is about confidence, not just accuracy. Only 2 of the 11 radiologists were well calibrated on their own, meaning their confidence matched how often they were right. With AI support, 8 were. Working alone, the AI was highly confident in every one of its mistakes. With a radiologist\'s input, it became more cautious.',
+        notMean: 'This was one narrow task, tested with 11 radiologists and one AI tool on stored scans. It does not show that patients can safely skip dye today, and it was not a trial of real patient care. Three of the radiologists did not improve.',
+        sources: [
+          { label: 'UCL news release (EurekAlert)', url: 'https://www.eurekalert.org/news-releases/1153977' },
+        ],
+      },
+      {
+        id: 'liver-heart-failure',
+        tag: 'Heart health',
+        headline: 'An AI found early heart failure clues in the liver on routine heart scans',
+        happened: 'Researchers at Georgia Tech, University Hospitals in Cleveland and Houston Methodist published a study in the European Heart Journal: Cardiovascular Imaging, announced December 10. They used AI to read the part of the liver that happens to show up on coronary calcium scans, a common heart CT, and found patterns linked to future heart failure. The study covered more than 59,000 people.',
+        science: 'A coronary calcium scan is taken to look at the heart\'s arteries, but the top of the liver is in the picture too. The team had an AI outline the liver, then measured 954 texture and shape features in that area, a method called radiomics. They combined the most useful features into one "liver score," locked the formula, and tested it on people it had never seen. A higher score went with higher heart failure risk, and with signs of metabolic strain like fatty liver, diabetes and high triglycerides.',
+        matters: 'It uses scans people already had, so there is no extra radiation, dye or cost. The score was most useful for people current tools call low risk. Among people with a calcium score of zero, those with a high liver score developed heart failure about 2.5 times as often over five years (about 3% versus 1%).',
+        notMean: 'The gain over existing risk tools was modest. In the hospital system where it was not built, the link was much weaker and follow-up was short. This is an observational study, so it shows a link, not a cause, and the score is not yet approved for use in clinics. The senior author has licensing ties to imaging companies, which the paper discloses.',
+        sources: [
+          { label: 'Georgia Tech research news', url: 'https://news.research.gatech.edu/2026/12/10/researchers-use-ai-find-heart-failure-risk-clues-ct-scans' },
+          { label: 'Paper: Liver radiomics on routine cardiac CT identifies hepatic stress states that predict heart failure', url: 'https://academic.oup.com/ehjcimaging/advance-article/doi/10.1093/ehjci/jeag281/9036296' },
+        ],
+      },
+      {
+        id: 'hiv-app-referrals',
+        tag: 'Public health',
+        headline: 'AI helped an HIV care app in South Africa reach more people',
+        happened: 'Harvard engineers, Wits University in South Africa and collaborators at the World Health Organization ran a month-long pilot with Coach Mpilo, a free and confidential HIV care coach that people reach through WhatsApp in KwaZulu-Natal. When an AI chose which current users got small rewards for inviting others, the app gained about 50% more new users than when users were picked at random. Harvard announced the results on December 10.',
+        science: 'Word of mouth is one of the best ways to reach people who are not in care, but rewards cost money. Each day, 200 reward nudges went to randomly chosen users and 200 to users the AI picked as more likely to bring in friends. Comparing the two groups shows how much the AI\'s choices added. The AI also turned out to be good at spotting people who invite others even without a reward.',
+        matters: 'South Africa has about 8 million people living with HIV. Spending a small budget where it does the most good could help more people get support, using a tool they already have on their phones.',
+        notMean: 'These are early pilot results, not a peer-reviewed paper, and the announcement gives no full statistics or participant totals. Rewards to users who were already very active added less and less. The study counted new app users, not health outcomes such as people starting or staying on treatment.',
+        sources: [
+          { label: 'Harvard SEAS announcement', url: 'https://seas.harvard.edu/news/study-artificial-intelligence-can-connect-people-much-needed-hiv-healthcare' },
+        ],
+      },
+      {
+        id: 'anthropic-risk-update',
+        tag: 'Headline check',
+        headline: 'Headline check: what Anthropic\'s "uncertain" risk rating means',
+        happened: 'On December 10, Anthropic, the company that makes the Claude AI models, updated its public risk report. It moved its rating for one risk, AI speeding up AI research to a dangerous degree, from "low" to "uncertain."',
+        science: 'Some AI companies publish regular reports that rate specific risks. This one tracks whether AI could do so much of its own research that progress outpaces people\'s ability to keep it safe. Anthropic says its newest internal model is much more capable than the ones it rated in August. AI still cannot build its successors from scratch, but the company has seen the first cases of a model making an improvement good enough to use, on its own. "Uncertain" means, in the company\'s words, that it "can no longer confidently say that the risk is low," while calling "medium" or "high" an overstatement.',
+        matters: 'The company is acting on the rating. It delayed training its next major model until at least January to strengthen security and safety work, and it is testing a 14-day wait before new models can be used for further AI research. It also wrote that no AI company yet has security strong enough to stop the best-funded attackers from stealing a model. That kind of plain admission is useful for regulators and the public.',
+        notMean: 'The update did not report a dangerous incident, and the internal model is not a public product. The rating is partly a judgment call, and the company says its estimates of how fast research is speeding up are highly uncertain. "Uncertain" means "we can\'t rule it out with confidence," not "it\'s happening." This is the company describing its own work, so outside checks matter.',
+        sources: [
+          { label: 'Anthropic: Updating the alignment and AI R&D risk assessments', url: 'https://www.anthropic.com/news/risk-report-updates' },
+        ],
+      },
+    ],
+    takeaway: 'The best AI results this week did not replace people. They helped radiologists know when to double-check, found warning signs in scans people already had, and stretched a small health budget. Anthropic\'s updated assessment describes uncertainty about the level of risk. The report does not establish that the predicted outcome has occurred.',
+  },
+  {
+    date: '2026-12-11',
+    title: 'A map of the cell\'s switches, a rare-disease trial, and how to check if an image is AI-made',
+    summary: 'Five AI stories from this week with the science explained: protein signalling maps, a randomized trial with doctors, molecule identification, image provenance checks, and a safety study that made scary headlines.',
+    intro: 'Most AI news this week was quieter and more useful than the headlines suggest. Researchers used AI to narrow down hard scientific searches, a trial measured how much an AI tool actually helps doctors, and a safety study showed where some unwanted model behavior comes from and how to reduce it.',
+    stories: [
+      {
+        id: 'alphafold-kinome',
+        tag: 'Biology',
+        headline: 'AlphaFold Kinome maps which "switch" enzymes act on which proteins',
+        happened: 'On December 10, Google DeepMind and EMBL-EBI released AlphaFold Kinome, a model built on AlphaFold 3. It made more than 150 million predictions about which kinase enzymes tag which protein sites, across humans, mice, fruit flies, worms and two kinds of yeast. The predictions are free for non-commercial research in the AlphaFold Database.',
+        science: 'Cells switch proteins on and off by attaching small phosphate tags to them. Enzymes called kinases do the tagging, and for more than 95% of known tag sites nobody knows which kinase is responsible. Confirming one link in the lab is slow and costly. The model looks at the kinase and the whole target protein together in 3D, ranks every candidate kinase for each site, and gives a confidence rating. In DeepMind\'s tests, the right kinase usually landed in the top 12 candidates, compared with the top 33 for lab peptide screens.',
+        matters: 'A biologist hunting for the kinase behind a disease signal can start from a much shorter list. This could reduce the time researchers spend identifying which experiments to run. DeepMind describes this as a potential benefit. The free database means small labs get the same head start as large ones.',
+        notMean: 'It does not replace the lab. The model predicts what can fit together, not whether two proteins actually meet in the same tissue at the same time. Low-confidence predictions are flagged so researchers know when not to trust them, and the results are a preprint, not yet peer reviewed.',
+        sources: [
+          { label: 'Google DeepMind announcement', url: 'https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/' },
+          { label: 'Preprint: Structure-based prediction of kinase signalling across evolution', url: 'https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf' },
+        ],
+      },
+      {
+        id: 'radar-rare-disease',
+        tag: 'Health',
+        headline: 'In a randomized trial, an open AI model helped doctors diagnose rare diseases',
+        happened: 'A team led by Tsinghua University and Peking Union Medical College Hospital tested RaDaR, an open-source reasoning model for rare diseases, with 76 doctors from 28 hospitals. Doctors were randomly split: half could use internet search, half could use search plus RaDaR. On real, difficult cases, the RaDaR group reached the right diagnosis 49% of the time, compared with 28% for search alone. The work was reported this week in Nature Medicine.',
+        science: 'There are thousands of rare diseases, and most doctors see only a few in a career, so patients often wait years for a diagnosis. RaDaR is a 32-billion-parameter language model, further trained on about 49,000 real case reports and 105,000 synthetic cases. Given a patient\'s symptoms, it reasons through likely conditions and suggests candidates for the doctor to consider. The randomized design matters: because doctors were assigned by chance, the gap between groups can be credited to the tool rather than to who chose to use it.',
+        matters: 'This is the kind of evidence AI in medicine needs: a controlled trial with real doctors, not just a benchmark score. The model weights and training data are public, so other hospitals can test and check it.',
+        notMean: 'The AI did not diagnose anyone on its own. Doctors made every call. The researchers also found that doctors using RaDaR were more often confident and wrong, a known risk called automation bias. The trial used case files, so it does not yet show better outcomes for real patients.',
+        sources: [
+          { label: 'Nature Medicine article', url: 'https://www.nature.com/articles/s41591-026-04765-0' },
+          { label: 'Preprint with full trial details (arXiv)', url: 'https://arxiv.org/abs/2606.24510' },
+        ],
+      },
+      {
+        id: 'iceberg-molecules',
+        tag: 'Chemistry',
+        headline: 'MIT\'s ICEBERG 2.0 helps identify unknown molecules from their fragments',
+        happened: 'MIT researchers, with colleagues at the Broad Institute and other universities, published ICEBERG 2.0 in Nature Methods on December 9. In tests, the correct molecule was in its top 10 guesses up to 92% of the time, and it beat existing methods, including a commercial one.',
+        science: 'A common lab tool, tandem mass spectrometry, smashes molecules into pieces and weighs the fragments. Working backward from the fragments to the original molecule is like rebuilding a broken vase from some of its shards. Most fragment patterns have no match in reference libraries. ICEBERG 2.0 runs the process the other way: for each candidate molecule, it predicts the fragments that molecule should make, compares them with the real measurement, and ranks the best matches.',
+        matters: 'Many small molecules in our bodies, food and water are still unidentified. The team has already used the method to spot a new pesticide breakdown product in water and possible biomarkers for depression and a form of meningitis.',
+        notMean: 'It gives a ranked shortlist, not a final answer, and its first guess is right less often than its top-10 list. It still needs real lab measurements to work, and the researchers say it lacks a confidence score for now.',
+        sources: [
+          { label: 'MIT News', url: 'https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209' },
+        ],
+      },
+      {
+        id: 'ai-image-provenance',
+        tag: 'Everyday AI',
+        headline: 'Checking whether a picture or video was AI-made just got a little easier',
+        happened: 'On December 10, Google expanded its SynthID Detector so it also reads C2PA Content Credentials in uploaded images, video and audio, and made its Verify AI API generally available for images. The same week, Synthesia released a free tool that checks whether a video came from its platform.',
+        science: 'There are two main ways to label AI media. A watermark is a pattern hidden in the pixels or sound that people cannot see or hear but software can detect. Content Credentials (the C2PA standard) are a signed record attached to the file that says which tool made or edited it, a bit like a tamper-evident shipping label. A detector checks for one or both.',
+        matters: 'Fake product photos and voice clips spike around the holidays. Having one place to check for both kinds of label makes a quick sanity check easier for shoppers, newsrooms and teachers.',
+        notMean: 'A "nothing found" result does not prove something is real. Many AI tools add no watermark, and credentials can be stripped when a file is screenshotted or re-uploaded. Treat these tools as one clue, alongside asking where the file came from.',
+        sources: [
+          { label: 'Google: updates to SynthID Detector', url: 'https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/' },
+          { label: 'Synthesia: free AI video detector', url: 'https://www.synthesia.io/post/synthesia-free-ai-video-detector' },
+        ],
+      },
+      {
+        id: 'pretraining-misalignment',
+        tag: 'Headline check',
+        headline: 'A study on AI "misbehavior" found a likely cause and a partial fix',
+        happened: 'On December 9, Anthropic\'s alignment team published research on where some unwanted model behavior comes from. Some coverage framed it as AI learning to deceive. The study itself is narrower: it measured how often models produce flagged behavior in tests, and whether removing certain kinds of text from training data changes that.',
+        science: 'Large language models first learn by reading enormous amounts of text, a stage called pretraining. If that text includes material about prompt injection attacks, AI safety tests or stories of AIs scheming, the model can pick up those patterns. The researchers trained smaller models from scratch with and without filtering out such text. Removing about 3% of the training data cut the rate of flagged behavior from 1 to 2% down to 0.3 to 0.9%, with no noticeable loss in coding ability.',
+        matters: 'It shows that what goes into training data shapes behavior later, and that careful data filtering is a practical, testable safety step. Publishing the numbers, including the uncomfortable ones, lets outside researchers check the work.',
+        notMean: 'This is not evidence of AI plotting against people. The behaviors were found in controlled tests, mostly in internal research models, at low rates. The authors say filtering reduces the problem but does not solve it, and that other safety steps are still needed.',
+        sources: [
+          { label: 'Anthropic Alignment Science Blog', url: 'https://alignment.anthropic.com/2026/pretraining-misalignment/' },
+        ],
+      },
+    ],
+    takeaway: 'The pattern this week: AI is most useful when it shortens a list for an expert who still makes the call. Doctors, chemists and biologists stayed in charge, and the best studies said plainly where the tools fall short.',
+  },
+]
+
+export function getNewsBrief(date) {
+  return newsBriefs.find((brief) => brief.date === date) ?? null
+}
+
+export function formatNewsDate(date) {
+  const [year, month, day] = date.split('-').map(Number)
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+  })
+}
