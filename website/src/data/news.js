@@ -5,6 +5,79 @@
 
 export const newsBriefs = [
   {
+    date: "2026-12-18",
+    title: "A record children's privacy settlement over a chatbot, an AI used as a fake job scheme's back office, a cyber-defense model kept behind a gate, and fine-tuning that fits on a small computer",
+    summary: "Four AI stories with the science explained: the FTC's proposed $1 billion settlement with Google over Gemini and children under 13, Anthropic's report on a recruitment network that used Claude, Google DeepMind's restricted Gemini Titanium security model, and an MIT and Harvard method that cuts the memory needed to adapt a language model.",
+    intro: "Today's stories cover who decides when children use a chatbot, how a deceptive recruitment network used an AI model for its paperwork, why a powerful security model is offered only to vetted partners, and a technique that lowers the memory cost of adapting a model on small hardware. Each comes with limits on what it shows.",
+    stories: [
+      {
+        id: "ftc-google-gemini-children",
+        tag: "Privacy",
+        headline: "The FTC proposes a $1 billion settlement with Google over Gemini and children under 13",
+        happened: "On December 16, the U.S. Federal Trade Commission announced that it had filed a complaint and a proposed settlement order against Google in federal court in Northern California. The FTC alleges that Google turned on its Gemini chatbot by default for children under 13 without properly telling parents or schools or getting their consent, and that parents and schools cannot switch off the Gemini-powered AI Mode in Google Search. The proposed penalty is $1 billion, which the FTC calls the largest ever under its children's privacy rule. The Commission voted 2-0 to file. The FTC's release does not include a response from Google and does not say whether Google admitted the allegations.",
+        science: "The law at the center is the Children's Online Privacy Protection Rule, known as COPPA. It requires a company to give parents notice and get their verifiable consent before collecting personal information from a child under 13, and to ask again before making a material change to how that information is used. The FTC says Google's April 2025 notice to parents mentioned Gemini only behind \"show more\" buttons, and that existing account holders got an email that did not clearly say the chatbot would be on by default. The proposed order would require a version of Search without chatbot modes for children under 13, a \"Web mode\" that parents and schools can choose without being charged more, controls to turn Gemini on and off, and deletion of children's data collected through Gemini unless parents consented to keep it.",
+        matters: "A chatbot collects what people type into it, so adding one to an existing product can change what a company collects from children. This case shows regulators treating that change as something parents must be told about and agree to, not as a routine feature update. For families and schools, the order describes specific controls they would gain if a court approves it.",
+        notMean: "The allegations have not been tested in court, and the order is not in effect until a judge approves and signs it. The FTC's account of Google's internal testing comes from the complaint and has not been independently verified. The case concerns accounts for children under 13 and does not, on its own, set rules for other AI chatbots.",
+        sources: [
+          {
+            label: "FTC press release",
+            url: "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+          },
+        ],
+      },
+      {
+        id: "anthropic-deceptive-recruitment",
+        tag: "Safety",
+        headline: "Anthropic reports a recruitment network used Claude for paperwork and scripts",
+        happened: "On December 15, Anthropic published a report on a network that recruited job seekers from countries including Zimbabwe, the Democratic Republic of Congo and Ecuador. According to the report, the offers described noncombat jobs with large payments, while the recruits were intended for one-year contracts with the Russian armed forces. Anthropic says its systems flagged the account in September 2026. The report records about 190 people entering the pipeline that month, at least 61 processed for visas, at least 15 recorded as arriving in Russia and one recorded as enlisted. Anthropic says it banned the accounts and shared warning indicators with other companies and governments. It also says Meta and OpenAI acted against related activity.",
+        science: "The report describes the AI model doing back-office work rather than talking to recruits directly. Anthropic says the operators used Claude to build and maintain their tracking software, draft recruitment scripts in three languages, plan travel routes and produce payroll sheets. It says Claude refused some requests, such as faking a bank statement or creating false guarantee letters. Recruits reached the network through paid social media ads and a bot posing as a human recruiter, and were asked to install an app from outside the official app store that could read location, text messages and call logs.",
+        matters: "Most discussion of AI misuse focuses on fake images or messages. This report shows a model used for ordinary office tasks inside a harmful operation, which is harder to spot from any single request. The tactics it describes are useful for anyone helping job seekers: very large signing bonuses for vague overseas roles, recruiters who turn out to be bots, early requests for passport or bank details, pressure to install apps from outside official stores, and instructions to hide the destination from border officials.",
+        notMean: "This is the company's own account, and Anthropic says its view is partial because no single company sees a whole operation. The report says investigators could not verify whether recruits were paid or whether letters that appeared to come from military bodies were genuine, and found no evidence that the Russian government directs or funds the company involved. The report does not show that AI made the scheme possible; the same tasks can be done without it.",
+        sources: [
+          {
+            label: "Anthropic report",
+            url: "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+          },
+        ],
+      },
+      {
+        id: "gemini-titanium",
+        tag: "Security",
+        headline: "Google DeepMind's Gemini Titanium security model is offered only to vetted partners",
+        happened: "On December 16, Google DeepMind announced Gemini Titanium, a model built for cybersecurity work, including finding software flaws, testing defenses, writing fixes and taking apart malware. Access is limited to approved critical infrastructure operators, allied governments and authorized security researchers through an extra-vetting tier of its Fairwind program. Google reports that its Chrome security team used the model to find 140 previously unknown vulnerabilities, and that five outside research groups reported more than 100 previously unknown flaws over 48 hours, all going through responsible disclosure.",
+        science: "Security tools have always been dual-use: the skill that finds a flaw so it can be fixed is the same skill an attacker uses to exploit it. Google's answer here is to control who gets the model rather than only what the model will say. Its usual protections stay on, but some cyber-misuse limits can be loosened for approved security testing. \"Responsible disclosure\" means a flaw is reported privately to the software's maker and kept quiet until a fix is available, so defenders get a head start.",
+        matters: "This is one of a growing number of AI models released on a restricted basis because the developer judges them too capable to offer to everyone. Readers can expect to hear more about vetted-access programs as a middle path between open release and keeping a model private.",
+        notMean: "Nearly all the reported results come from Google or its partners, and several come from Google's own internal tests, so they cannot be checked from the announcement. A count of flaws found does not say how serious each one is. The model is not available to the public, and Google gives no timeline for wider access.",
+        sources: [
+          {
+            label: "Google announcement",
+            url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          },
+        ],
+      },
+      {
+        id: "lars-fine-tuning",
+        tag: "Research",
+        headline: "MIT and Harvard researchers cut the memory needed to adapt a language model",
+        happened: "On December 17, MIT News described LARS, a method from MIT CSAIL and Harvard researchers for adapting large language models with less memory. The paper, first posted on arXiv in April and revised in October, was presented at the AACL computational linguistics conference in November. Compared with LoRA, a widely used method, the authors report about 23% less memory on graphics processors and about 48% less on ordinary processors at their test settings. They also tested it on a Raspberry Pi 5, a small single-board computer.",
+        science: "Fine-tuning means teaching an existing model a new task with extra examples. Popular methods such as LoRA already save memory by changing only a small share of the model's settings. But during training the computer must still hold on to intermediate results for every word, or token, in the text, so memory use grows with the length of the input. LARS keeps a compact summary of those intermediate results instead of every one. A rough comparison is keeping short notes on a lecture rather than a full transcript. Because the full record grows with length, the savings grow as inputs get longer.",
+        matters: "Memory is often what stops people from adapting a model on a laptop, a phone or a small device. A method that lowers that cost could make it practical to customize a model on local hardware, which also keeps the training data on that device.",
+        notMean: "The authors report that LARS was slightly less accurate than LoRA on some more detailed questions, so it trades a little accuracy for memory. The MIT write-up describes the energy measurements as early. These are results from the research team on their chosen tests, not an independent comparison, and it is not a tool most people can download and use yet.",
+        sources: [
+          {
+            label: "MIT News",
+            url: "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+          },
+          {
+            label: "Paper on arXiv",
+            url: "https://arxiv.org/abs/2604.22783",
+          },
+        ],
+      },
+    ],
+    takeaway: "Today's stories are about control over AI: whether parents are asked before a chatbot is switched on for a child, who is allowed to use a powerful security model, what one company could see of misuse of its own model, and whether people can adapt a model on hardware they own. Most of the evidence comes from the companies and researchers involved.",
+  },
+  {
     date: "2026-12-17",
     title: "Who checks the AI? New research and a papal message on oversight in medicine and military decisions",
     summary: "Four AI stories with the science explained: an ARPA-H award for a system that checks a heart-failure AI's advice in real time, a preprint on how AI suggestions affect medical coders, the Rad-Halo test set for errors in radiology summaries, and Pope Leo XIV's message on military AI.",
