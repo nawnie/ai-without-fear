@@ -5,6 +5,79 @@
 
 export const newsBriefs = [
   {
+    "date": "2026-12-19",
+    "title": "How AI could change emissions to 2040, a catalog of untested biology ideas, a search model for medical data, and a voice AI that listens while it talks",
+    "summary": "Four AI stories with the science explained: an Imperial College London study on how AI could change emissions to 2040, Anthropic's catalog of untested biology ideas and grants to test them, Google's EmbeddingGemma for Biomedicine, and Thinking Machines' Inkling Interaction voice model.",
+    "intro": "Today's stories cover a climate study that looks past data center electricity, a company's list of biology ideas that still need lab tests, what an \"embedding model\" does in medical software, and how a voice assistant can hear you while it is speaking. Each comes with limits on what it shows.",
+    "stories": [
+      {
+        "id": "ai-emissions-2040",
+        "tag": "Energy and climate",
+        "headline": "Imperial College study: AI could push emissions to 2040 up or down, depending on policy",
+        "happened": "A team led by researchers at Imperial College London published a study in Nature Climate Change on December 16 that estimates how AI could change the world's carbon dioxide emissions between 2025 and 2040. In a scenario where AI grows quickly and climate policy does not keep up, cumulative emissions over that period are about 11% higher than in a comparison world without AI. In a scenario with effective policy and more favorable technology, they are about 1.4% lower. The authors describe these as illustrative scenarios, not forecasts.",
+        "science": "Most estimates of AI's climate cost count only the electricity that data centers use. This study also tries to count indirect effects. The researchers asked a panel of experts how they expected AI to change things like energy research, transport and fossil fuel production, then fed those answers into an energy-economy computer model. Some effects lower emissions, such as AI helping to cut the cost of solar, wind or carbon capture. Others raise them: if AI makes travel or oil and gas extraction cheaper, people may use more of both. Economists call that a rebound effect, where an efficiency gain leads to more consumption that eats into the savings.",
+        "matters": "The study's main point is that the size and even the direction of AI's climate effect depend on choices about where its electricity comes from and how policy responds, not only on how efficient data centers become. It also argues that AI's effects are often left out of the climate scenarios that governments use for planning. This is a different question from our December 13 brief, which covered measured energy and water use for a single chatbot answer.",
+        "notMean": "The authors call their findings exploratory and do not say which scenario is most likely. The numbers rest on expert judgment and on one family of models, so they carry wide uncertainty. The study does not show that AI will raise emissions, and it does not show that AI will lower them; it maps a range that depends on decisions not yet made.",
+        "sources": [
+          {
+            "label": "Paper in Nature Climate Change: \"Artificial intelligence drives divergent emission futures\"",
+            "url": "https://www.nature.com/articles/s41558-026-02793-9"
+          }
+        ]
+      },
+      {
+        "id": "claude-conjectures",
+        "tag": "Biology",
+        "headline": "Anthropic publishes a catalog of AI-generated biology ideas and offers grants to test them",
+        "happened": "On December 17, Anthropic released \"Claude Conjectures,\" a public catalog of several hundred candidate ideas in biology that its AI agents proposed after studying public DNA and protein data. The company is offering up to $100 million in total grants for academic and nonprofit labs to test them. Each accepted project gets $120,000 in cash and $100,000 in Claude usage credits. Anthropic also posted a preprint, not yet peer reviewed, reporting early lab evidence for four of the ideas, including a family of DNA-cutting enzymes guided by RNA and a likely job for a bacterial enzyme whose role had been unclear for decades.",
+        "science": "Anthropic says it ran thousands of Claude agents for about two months, asking them to look for anything unusual in public genome and protein-structure data. The agents produced tens of thousands of leads. Other agents then checked each lead against published research, tried to repeat the analysis and judged how important it would be if true. Leads that passed went to Anthropic scientists, and an idea joined the catalog only if at least one scientist judged it well supported and worth testing. A \"conjecture\" here means a specific, testable claim with its evidence, not a finding. Grantees design their own experiments, own their results and are asked to share them within six months, including results that show an idea was wrong.",
+        "matters": "Reading large amounts of sequence data to spot patterns is slow for people and fast for software. This is a public test of whether AI can generate ideas that hold up once someone checks them in a lab. Because the catalog is open and grantees are asked to report negative results, outside scientists will eventually be able to see how many of the ideas were right.",
+        "notMean": "None of the catalog ideas is confirmed. Anthropic says some will turn out to be false and others may already be known. The early results for four ideas come from the company's own preprint and are described as preliminary. A long list of candidates says nothing yet about how often they are correct, and the claims about the process come from Anthropic.",
+        "sources": [
+          {
+            "label": "Anthropic announcement and grant details",
+            "url": "https://www.anthropic.com/conjectures"
+          },
+          {
+            "label": "Preprint on bioRxiv (not peer reviewed)",
+            "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1"
+          }
+        ]
+      },
+      {
+        "id": "embeddinggemma-biomed",
+        "tag": "Medicine",
+        "headline": "Google releases a small open model for searching medical images, notes and cell data",
+        "happened": "On December 17, Google DeepMind released EmbeddingGemma for Biomedicine, a free-to-download model for developers who build health software. It handles medical images, clinical text and single-cell gene-activity data. The text-only version has 270 million parameters, small enough to run on a laptop, and Google offers compressed versions for phones. Google reports that it beat comparison models on 32 of 33 biomedical tests, including 26 of 27 imaging and clinical-text tasks against MedSigLIP, a larger Google medical model. It is offered under Google's Health AI Developer Foundations terms of use.",
+        "science": "An embedding model does not write answers. It turns a piece of data, such as an X-ray or a doctor's note, into a list of numbers that captures its meaning, so that similar items end up with similar numbers. Software can then find related records by comparing those numbers, the way a librarian groups books by subject rather than by title. This version puts images, text and cell data into the same number space, so a text search can find a matching image. It is also meant to feed a chatbot the right records before it answers, a setup called retrieval-augmented generation. General-purpose embedding models often miss medical terms and abbreviations, which is the gap Google says this one targets.",
+        "matters": "Search is a large part of how medical AI tools find the right information, and a weak search step can lead to wrong answers later. A small model that runs on local hardware also lets a hospital or researcher search sensitive records without sending them to an outside server.",
+        "notMean": "All the performance figures are Google's own, measured on benchmarks it chose; they have not been checked independently. Google says its demos are illustrations, not finished or approved products. This is a building block for developers, not a tool that diagnoses patients, and it has not been cleared by any medical regulator.",
+        "sources": [
+          {
+            "label": "Google announcement",
+            "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+          }
+        ]
+      },
+      {
+        "id": "inkling-interaction",
+        "tag": "How AI works",
+        "headline": "Thinking Machines shows a voice and video model that can listen while it speaks",
+        "happened": "On December 17, Thinking Machines Lab introduced Inkling Interaction, a model for live conversations by voice, camera and screen. It can keep listening while it talks, so it can be interrupted or step in, for example to point out a mistake while a student works a math problem. The company reports top scores on several voice and live-video benchmarks compared with models from Google, OpenAI and xAI. A free test version is open to adults in the U.S., with daily limits, and a developer preview is by waitlist.",
+        "science": "Most voice assistants take turns: they wait until you stop, then reply. Inkling Interaction is \"full-duplex,\" like a phone call, where both sides can speak at once. The company says the model works in slices of one fifth of a second, taking in sound and video and producing sound in each slice, so it is always deciding whether to speak or stay quiet. When it needs to search or use a tool, it starts that work on a side branch and keeps the conversation going, then folds the result back in.",
+        "matters": "Turn-taking is one reason voice assistants feel stiff, and it makes them poor at jobs like tutoring or live translation where timing matters. The way this model is built shows what changes when an AI has to handle time as well as words: it must judge when to talk, not only what to say.",
+        "notMean": "The benchmark results come from the company and have not been checked independently. Thinking Machines lists limits of its own: the model often waits for you to finish before using a tool, can lose track of long chains of steps, samples video only once a second in the test version and may make up text it cannot actually read in an image. The test version records sessions for safety review, which the company says are not used for training.",
+        "sources": [
+          {
+            "label": "Thinking Machines announcement",
+            "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+          }
+        ]
+      }
+    ],
+    "takeaway": "Three of today's four stories rest mainly on results reported by the people who did the work. When you read about a new AI result, it helps to ask who measured it, on what tests, and whether anyone outside has checked it yet."
+  },
+  {
     date: "2026-12-18",
     title: "A record children's privacy settlement over a chatbot, an AI used as a fake job scheme's back office, a cyber-defense model kept behind a gate, and fine-tuning that fits on a small computer",
     summary: "Four AI stories with the science explained: the FTC's proposed $1 billion settlement with Google over Gemini and children under 13, Anthropic's report on a recruitment network that used Claude, Google DeepMind's restricted Gemini Titanium security model, and an MIT and Harvard method that cuts the memory needed to adapt a language model.",
