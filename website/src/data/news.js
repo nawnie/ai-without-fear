@@ -5,6 +5,83 @@
 
 export const newsBriefs = [
   {
+    "date": "2026-12-20",
+    "title": "Do people know what their AI agents decided, a lab exam for AI agents, a second check on cancer diagnoses, and an earlier deadline for stronger encryption",
+    "summary": "Four AI stories with the science explained: OpenAI's measure of how well researchers know what their coding agent decided, the FEAL benchmark for AI agents in simulated labs, a Caris study of an AI tool that flags tumors misdiagnosed as breast cancer, and Microsoft's earlier deadline for stronger encryption.",
+    "intro": "Today's stories share one question: how do people check work that an AI system did? They cover a measurement of how well researchers follow a coding agent's choices, a test of agents running simulated lab experiments, an AI tool used as a second opinion on tumor type, and a company changing its security plans because of what AI can find.",
+    "stories": [
+      {
+        "id": "agent-oversight",
+        "tag": "How AI is used",
+        "headline": "OpenAI measures how often researchers can say what their coding agent decided",
+        "happened": "On December 18, OpenAI published a study of its own researchers' use of Codex, its AI coding agent. Between April and November, the number of research design choices that Codex made on its own grew about 16 times, while overall use grew about 8 times. When 94 researchers were quizzed on choices the agent had made in one of their recent sessions, they said they were unsure 43% of the time, and 45% of the answers they did give were correct. For the choices researchers rated most important, they were rarely unsure, but only 51% of their answers were correct, against 33% expected from random guessing.",
+        "science": "A \"design decision\" here means a choice that shapes the research, such as which data to use or how to set up an experiment, made by the agent rather than spelled out by the person. OpenAI used an automated classifier to find these choices in about 150,000 records of internal sessions and sorted them into five levels, from small judgment calls to choices about research direction. It then checked whether researchers later objected (about 6% of the time) and whether the agent mentioned the choice in its final summary (just under half the time). The quiz asked multiple-choice questions about what the agent actually did, so it tested knowledge rather than confidence.",
+        "matters": "As agents take on longer tasks, a person's role shifts from doing the work to reviewing it. This study puts a number on a gap that is easy to miss: feeling informed is not the same as knowing what happened. Researchers who rated their own understanding higher did not score significantly better on the quiz. The same question applies to anyone who hands a task to an AI agent at work.",
+        "notMean": "This is OpenAI measuring its own staff and its own tool, and it has not been peer reviewed. The quiz was given after the fact, so it may not reflect what people knew during the session. The authors note that many experiments are low-stakes and that important results get extra checks. The study does not show that the agent's choices were wrong; it shows how often people could not say what those choices were.",
+        "sources": [
+          {
+            "label": "OpenAI: \"Staying in the loop: Measuring human oversight of agent-mediated AI research\"",
+            "url": "https://openai.com/index/human-oversight-of-ai-research"
+          }
+        ]
+      },
+      {
+        "id": "feal-lab-exam",
+        "tag": "Science",
+        "headline": "A new benchmark tests whether AI agents notice when a lab measurement has gone wrong",
+        "happened": "A team of more than 80 authors posted FEAL, short for \"First Exam for Agentic Laboratories,\" as a preprint on arXiv on December 15. It tests AI agents on 90 kinds of simulated experiments across nine scientific fields. Twelve models were tested. The best performer, OpenAI's GPT-6 Astra, got every version of a task right in only 15 of the 90 tasks. In a separate review of 2,800 runs, 6.4% included an action the authors counted as a safety violation.",
+        "science": "The experiments are virtual but built from real measurements and instrument settings that working labs contributed. An agent has a limited budget of measurements. It picks what to measure, reads the results and then decides whether to report a finding, keep investigating, or stop and ask for help. The authors give a simple example of the failure they are looking for: an agent that reports a cell count of zero from a blank image without checking whether the stain worked. About half of the classified failures were of this type: misreading a measurement, mistaking a glitch for a real signal, or concluding too much from too little evidence.",
+        "matters": "Some AI agents already run lab instruments and choose the next measurement. A good scientist's habit is to ask \"could this reading be wrong?\" before trusting it. This benchmark tries to measure that habit directly, rather than measuring whether an agent can operate one specific machine.",
+        "notMean": "This is a preprint and has not been peer reviewed. The experiments are simulations, so results may differ in a real lab. The paper's summary names only one of the twelve models tested. The results describe how these models did on this test in December 2026; they do not show that AI agents cannot do lab work, and they do not cover how agents perform with a scientist supervising each step.",
+        "sources": [
+          {
+            "label": "Preprint on arXiv: \"FEAL: The First Exam for Agentic Laboratories\" (not peer reviewed)",
+            "url": "https://arxiv.org/abs/2612.25628"
+          }
+        ]
+      },
+      {
+        "id": "tumor-origin",
+        "tag": "Medicine",
+        "headline": "An AI tool flagged tumors first diagnosed as breast cancer that came from other organs",
+        "happened": "A study in the journal npj Breast Cancer, announced by Caris Life Sciences on December 17, looked at 2,423 tumors that had been diagnosed as triple-negative breast cancer and sent to Caris for genetic testing. Caris pathologists concluded that 73 of them, about 3%, did not start in the breast. The company's AI tool, GPSai, had flagged 70 of those 73; the other three were found from genetic evidence. More than half of the reclassified tumors (54.8%) were lung cancers. About two thirds of these patients had had breast cancer before.",
+        "science": "\"Triple-negative\" means a breast tumor lacks three common markers that doctors test for. Because many cancers from other organs also lack those markers, a tumor that spread from the lung can look like this type of breast cancer under the microscope, especially in someone with a past breast cancer. GPSai reads a tumor's genes and gene activity and, using machine learning, predicts which of 90 tissue types it most likely came from. When its prediction disagrees with the diagnosis, a pathologist reviews the case using the genetic results, other lab tests, imaging, medical history and where the biopsy was taken.",
+        "matters": "Where a cancer started usually decides which treatments are recommended, so a wrong label can mean the wrong drugs. This is an example of AI used as a second check that sends a case back to a human expert, rather than as the one making the call.",
+        "notMean": "The study looks at the company's own product, and the announcement comes from the company. We could not read the full paper before publishing, so we cannot report its authors' disclosures or stated limitations. Final labels came from pathologists using the AI's flag plus other evidence, so the AI's share of the result cannot be separated out. About 40% of the reclassified cases had supporting clinical evidence beyond the genetic tests. The announcement does not describe how patients' treatment or outcomes changed.",
+        "sources": [
+          {
+            "label": "Paper in npj Breast Cancer: \"AI-driven resolution of uncertain histopathology in cases initially misdiagnosed as triple-negative breast cancer\"",
+            "url": "https://www.nature.com/articles/s41523-026-01039-3"
+          },
+          {
+            "label": "Clinical Lab Products report on the study",
+            "url": "https://clpmag.com/disease-states/cancer/breast/caris-ai-platform-detects-misdiagnosed-triple-negative-breast-cancers/"
+          }
+        ]
+      },
+      {
+        "id": "crypto-deadline",
+        "tag": "Security",
+        "headline": "Microsoft moves its encryption upgrade deadline two years earlier, citing AI",
+        "happened": "On December 18, Microsoft said it now aims to move its critical products and services to newer, \"quantum-safe\" encryption by the end of 2027, instead of 2029. In a post by Azure chief technology officer Mark Russinovich, the company said recent work by frontier AI labs shows AI can find new attacks on the mathematics behind today's encryption. Microsoft also joined the Post-Quantum Cryptography Alliance, a Linux Foundation group, and said it will publish a detailed roadmap in late January 2027.",
+        "science": "Most encryption on the internet rests on math problems that ordinary computers would take far too long to solve. \"Post-quantum\" encryption uses different math problems that are believed to resist future quantum computers too; that was the original reason for the switch. Microsoft's plan uses \"hybrid\" encryption, which locks data with an older method and a newer one at the same time, so a weakness found in one does not expose the data. The company's guidance also stresses \"crypto-agility\": building systems so an algorithm can be swapped by changing a setting rather than rewriting the software.",
+        "matters": "Encryption upgrades take years because the old methods are built into so many systems. Microsoft's guidance to organizations is practical: list where encryption is used, including in partners' products; adopt newer connection standards such as TLS 1.3 with hybrid key exchange; and isolate and watch systems that cannot be upgraded in time.",
+        "notMean": "Microsoft does not say that today's encryption has been broken. Its own explainer says some key sizes have been weakened sooner than expected and that the methods were not a surprise to experts; AI found them faster. Microsoft's post does not name the AI findings it refers to or which algorithms are affected, so readers cannot yet judge how serious they are from this source.",
+        "sources": [
+          {
+            "label": "Microsoft Security blog: \"Accelerating the transition to stronger cryptography\"",
+            "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+          },
+          {
+            "label": "Microsoft explainer: AI-accelerated cryptographic risk",
+            "url": "https://www.microsoft.com/en-us/trust-center/security/ai-accelerated-cryptographic-risk"
+          }
+        ]
+      }
+    ],
+    "takeaway": "Each story is about checking: people checking an agent's choices, agents checking their own measurements, pathologists checking an AI's flag, and engineers preparing for weaknesses that AI may find sooner. When AI does part of a job, it helps to ask who checks its work, and how they would know if something went wrong."
+  },
+  {
     "date": "2026-12-19",
     "title": "How AI could change emissions to 2040, a catalog of untested biology ideas, a search model for medical data, and a voice AI that listens while it talks",
     "summary": "Four AI stories with the science explained: an Imperial College London study on how AI could change emissions to 2040, Anthropic's catalog of untested biology ideas and grants to test them, Google's EmbeddingGemma for Biomedicine, and Thinking Machines' Inkling Interaction voice model.",
