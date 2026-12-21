@@ -5,6 +5,65 @@
 
 export const newsBriefs = [
   {
+    "date": "2026-12-21",
+    "title": "An AI company limits its model's research help, a whistleblower questions an air traffic AI rollout, and a study of chatbot updates users didn't notice",
+    "summary": "Three AI stories with the science explained: Anthropic's new limits on its models helping with AI pretraining research, an FAA specialist's concerns about the rollout of the SMART air traffic routing tool, and a study of whether chatbot users notice when the model behind the service changes.",
+    "intro": "Today's stories are about who knows what an AI system is doing and who decides how it changes: a company restricting what its public models will help build, an air traffic specialist describing how AI route suggestions reach controllers, and researchers measuring whether chatbot users notice when the model behind the service is swapped.",
+    "stories": [
+      {
+        "id": "research-limits",
+        "tag": "AI safety",
+        "headline": "Anthropic says its next public model will refuse help with AI pretraining research",
+        "disclosure": "Disclosure: AI Without Fear uses Anthropic's Claude, among other tools, to help prepare these briefs.",
+        "happened": "On December 18, Anthropic said that starting with its next Opus model, Claude will block requests for research on pretraining large language models. The company named the topics covered: pretraining data, tokenizers, model architectures, optimizers and scaling, at every model size. Blocked requests are visibly handed to an earlier Claude model in Anthropic's apps. Anthropic also said it has delayed its own next major pretraining run by at least six weeks, mainly to strengthen security and alignment work, and that it is testing a 14-day waiting period before using new frontier models for capabilities research.",
+        "science": "\"Pretraining\" is the first and most compute-heavy stage of building a language model, where it learns from a very large body of text. Improvements to that process can cut the computing power needed to reach a given level of ability; Anthropic calls these \"compute multipliers.\" The company describes two layers. First, since its November model launch it has changed how public models are trained so they improve more slowly at this kind of research. Second, a filter now refuses the highest-risk requests. Most reinforcement learning work and GPU \"kernel\" code are not blocked, and work on non-language models, such as fraud detection or recommendation systems, is outside the scope. Anthropic's internal research models do not have these limits.",
+        "matters": "Anthropic gives three reasons: refusals built into one model matter less if people can easily train new models without them; better models could speed up their own successors faster than people can oversee; and algorithms are harder to keep from rivals than chips. The post also corrects a past choice. In June, a safeguard weakened Claude's answers without telling users when it applied; Anthropic now calls that \"the wrong choice\" and says limits will be visible. For anyone using AI tools at work, it is a reminder that a model's abilities can be shaped on purpose, and that providers decide what to disclose about it.",
+        "notMean": "These are Anthropic's own statements, and the side-effect numbers come from its internal tests, not independent ones. The company says the blocks \"won't be perfect\" and may flag work they were not meant to. The limits are voluntary and apply to one company's models; other developers are not bound by them. The post does not show that pretraining research is dangerous in itself. Researchers and some customers have criticized the approach, and Anthropic acknowledges it has commercial costs.",
+        "sources": [
+          {
+            "label": "Anthropic: \"Expanding our safeguards on AI research\"",
+            "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+          }
+        ]
+      },
+      {
+        "id": "faa-smart",
+        "tag": "Transportation",
+        "headline": "An FAA specialist tells Congress the agency's AI route tool was rolled out too quickly",
+        "happened": "On December 18, Michael Rejent, a traffic management specialist at the FAA's Air Traffic Control System Command Center in Warrenton, Virginia, sent members of Congress a disclosure about SMART, an AI-supported system that recommends flight routes. Through the Government Accountability Project, he describes four incidents between November 11 and December 1 at Chicago O'Hare, Salt Lake City, Fort Lauderdale and Orlando, where SMART routes confused local controllers or conflicted with weather or traffic conditions. On December 11, the U.S. Office of Special Counsel referred his allegations to the Secretary of Transportation, finding a \"substantial likelihood of wrongdoing.\"",
+        "science": "SMART stands for Strategic Management of Airspace, Routes, and Trajectories. The FAA hired Air Space Intelligence in June under an $875 million, 12-year contract to build it. According to public FAA statements, it draws on about 200 data sources, such as weather, flight paths and staffing, to spot traffic problems early and suggest routes. A human team reviews each suggestion before it is passed along to local facilities; the company's CEO has said that controllers make the final decisions. The system started in a limited area in September and expanded to all 22 en route centers on November 10. Rejent's main concern is the handoff: in one example, a controller received a route change the Command Center had no record of sending, and another reroute in Orlando was applied before a nearby center said its sectors were already overloaded.",
+        "matters": "This is an example of \"human in the loop\" design under real pressure. A system can be advisory on paper, but if people are unsure where a suggestion came from or whether they can refuse it, the human check is weaker than it looks. Rejent says he does not oppose the concept and asks for more training, clearer procedures and updates to FAA orders, which do not currently mention SMART.",
+        "notMean": "These are one person's allegations, and the supporting recordings are not public. None of the four incidents involves a collision, injury or loss of required separation between aircraft. The FAA has not answered these specific claims; its administrator told a House hearing earlier in December that \"no one's complained about safety.\" The OSC referral starts an investigation; it is not a finding that the system is unsafe. The FAA and the company say SMART was not involved in the November 13 telecommunications outage that grounded flights.",
+        "sources": [
+          {
+            "label": "Government Accountability Project: whistleblower disclosure to Congress (PDF)",
+            "url": "https://whistleblower.org/wp-content/uploads/2026/12/Rejent-FAA-Disclosure.pdf"
+          },
+          {
+            "label": "NPR report via OPB, December 18",
+            "url": "https://www.opb.org/article/2026/12/18/whistleblower-warns-faas-hasty-rollout-of-ai-tool-puts-flying-public-at-risk/"
+          }
+        ]
+      },
+      {
+        "id": "silent-updates",
+        "tag": "How AI is used",
+        "headline": "A study asks whether chatbot users notice when the model behind it changes",
+        "happened": "A preprint posted to arXiv on December 14 looked at 866,527 conversations from a free public chatbot service between April 2023 and September 2024. During that time the service replaced the model behind it nine times, seven of them without an announcement. The answers clearly changed: for example, replies opening with \"As an AI language model\" fell from 5.0% to 0.8% of first replies at single replacements. User behavior barely moved. Across five replacements of the GPT-4 model, the share of conversations with a follow-up question changed by 0.2 percentage points, and a search of the logs found only 11 remarks where users noted that something had changed.",
+        "science": "The researchers took replacement dates from the service's public code history. They trained a text classifier to tell apart replies written just before and just after each swap. It separated them well at replacement dates (a score of 0.70 to 0.88 on a scale where 0.5 is chance) and poorly at dates with no swap (0.57). They then asked which signals would let an outside observer detect a silent swap while accepting a 5% false-alarm rate. Measures of the answers themselves flagged 5 of the 7 silent swaps; measures of user engagement flagged none.",
+        "matters": "Many apps are built on a model that the provider can update at any time. This study suggests that watching how users react is not a reliable way to catch those changes; checking the outputs directly works better. For a school, small business or anyone who relies on an AI tool, a practical step is to keep a small set of test questions and rerun them now and then to see if the answers shift.",
+        "notMean": "This is a preprint and has not been peer reviewed. It covers one free service and nine replacements, and the logs cannot show what each person experienced before; no single visitor had enough conversations to compare versions. It does not show that the updates made answers better or worse overall, or that users did not care; it shows that their measurable behavior changed little.",
+        "sources": [
+          {
+            "label": "Preprint on arXiv: \"Would You Notice? How Users Respond When a Large Language Model Assistant Is Silently Updated\" (not peer reviewed)",
+            "url": "https://arxiv.org/abs/2612.22758"
+          }
+        ]
+      }
+    ],
+    "takeaway": "Each story turns on what people can see. A company decided to make its limits visible after hiding them; controllers say they could not always tell where a suggestion came from; and chatbot users rarely noticed a new model. When you rely on an AI system, it helps to ask how you would know if it changed, and who would tell you."
+  },
+  {
     "date": "2026-12-20",
     "title": "Do people know what their AI agents decided, a lab exam for AI agents, a second check on cancer diagnoses, and an earlier deadline for stronger encryption",
     "summary": "Four AI stories with the science explained: OpenAI's measure of how well researchers know what their coding agent decided, the FEAL benchmark for AI agents in simulated labs, a Caris study of an AI tool that flags tumors misdiagnosed as breast cancer, and Microsoft's earlier deadline for stronger encryption.",

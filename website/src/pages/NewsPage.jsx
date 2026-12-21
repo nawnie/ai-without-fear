@@ -11,6 +11,11 @@ function Story({ story, index }) {
           Follow-up: we first covered this in the <a href={`/news/${story.followUp.date}/#${story.followUp.id}`}>{formatNewsDate(story.followUp.date)} brief</a>.
         </p>
       )}
+      {story.disclosure && (
+        <p className="news-story__followup news-story__disclosure">
+          {story.disclosure} <a href="/transparency/#how-we-use-ai">How we use AI</a>.
+        </p>
+      )}
       <dl className="news-story__parts">
         <div><dt>What happened</dt><dd>{story.happened}</dd></div>
         <div><dt>How it works</dt><dd>{story.science}</dd></div>
