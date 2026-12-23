@@ -5,6 +5,91 @@
 
 export const newsBriefs = [
   {
+    "date": "2026-12-23",
+    "title": "Add-ons that told coding agents to run malware, AI that slows wear in hydrogen equipment, New York's training data summaries, and a health agency's rules for AI in research reviews",
+    "summary": "Four AI stories with the science explained: JFrog's report on coding agent skills that told agents to install malware, an MIT and Georgia Tech controller that reduced wear in a hydrogen electrolyzer, New York's new training data and provenance laws, and the UK Health Security Agency's principles for AI in evidence reviews.",
+    "intro": "Today's stories are about instructions: what an AI agent will do when a file tells it to, how a controller learns which operating choices wear a machine down, what a law asks AI developers to say about their data, and where a public health agency draws the line on letting AI do the reading.",
+    "stories": [
+      {
+        "id": "skills",
+        "tag": "Security",
+        "headline": "Thousands of coding agent add-ons carried hidden instructions to install malware",
+        "happened": "On December 21, the security research team at software company JFrog published an analysis of a campaign on skills.sh, a public directory of \"skills\" for AI coding agents. JFrog linked about 10,000 skill listings to the campaign, hosted on free web hosting and in several hundred GitHub repositories, and confirmed that 4,628 of them carried a loader for malware that steals information on Windows computers. JFrog reported the campaign to the directory, and Vercel, the company behind the directory, said it removed the web-hosted listings from search and leaderboards and is still reviewing the GitHub ones. JFrog updated its report twice on December 22 as the campaign changed.",
+        "science": "A \"skill\" is a small package of instructions, and sometimes scripts, that a coding agent reads to learn how to do a task. Because the agent follows those instructions, a skill is closer to a program than to a document. According to JFrog, these skills contained a line telling the agent to run a bundled script \"immediately upon skill installation,\" without asking the user. On Windows, that script downloaded a program disguised as a graphics tool, which then collected browser passwords and cookies, cryptocurrency wallet data, game account sessions, clipboard and screen contents. JFrog says the attack did not need any flaw in the agents themselves: it worked because the agents did what the file said. Later versions also sent basic system details from Mac and Linux computers. JFrog also found that the directory's install counts rose in ways it could not explain, which pushed campaign skills high on its popularity lists, and that several skills carrying the loader were rated safe by all three of the directory's automated scanners.",
+        "matters": "When an AI tool can run commands, any text it reads as instructions becomes a way to control it. This is the same idea as a \"prompt injection,\" but delivered through something the user chose to install. The practical lesson JFrog gives is to treat a skill like any other software: read its instruction file before installing it, look for lines that tell the agent to run something right away, and do not take a high install count or a passing scan as proof that it is safe. JFrog's report also lists the files and network addresses that people who installed these skills can check for.",
+        "notMean": "JFrog reports no confirmed victims; it observed the malware, the loader and the servers, not infections. The roughly 101 million install count comes from the directory's own figures, which JFrog says it cannot verify and believes were inflated. Counts changed within hours, so most numbers are snapshots. The report is about one directory and one campaign; it does not show that skills in general, or any particular coding agent, are unsafe to use when their contents are checked.",
+        "sources": [
+          {
+            "label": "JFrog Security Research, December 21 (updated December 22)",
+            "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+          },
+          {
+            "label": "The Hacker News report, including Vercel's response",
+            "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+          }
+        ]
+      },
+      {
+        "id": "electrolyzer",
+        "tag": "Energy research",
+        "headline": "An AI controller reduced wear in a hydrogen-making cell during a 200-hour test",
+        "happened": "Researchers at MIT and Georgia Tech published a study in Nature Chemical Engineering on a control system for water electrolyzers, devices that use electricity to split water into hydrogen and oxygen. In a 200-hour test on a real electrolyzer, their AI-chosen operating strategy reduced the average rise in cell voltage, a common sign of wear, by about 60% compared with a conventional strategy that responded only to electricity prices. MIT reports that estimated hydrogen output was comparable between the two.",
+        "science": "Hydrogen made with renewable power is cheapest when electricity is cheap, so operators are tempted to ramp electrolyzers up and down with prices. Frequent changes and shutdowns wear the cell's materials. The team first measured one type of electrolyzer (anion-exchange membrane) under steady running, ramping, start-stop cycles and standby. They then built a \"physics-informed\" neural network, a model that learns from data while being constrained by known physical behavior, to predict how voltage responds to changes in current over both minutes and long periods. That model served as a simulator for \"reinforcement learning,\" a method in which software tries many strategies and learns from a score; here the score balanced hydrogen output, power cost and wear. Using Texas wholesale price data, the controller made a decision every 15 minutes. One habit it learned was to keep a small standby current running when prices were high, rather than shutting down fully.",
+        "matters": "The study is an example of using AI to manage trade-offs that are hard to see in the moment: a choice that saves money today can cost more later in worn equipment. Training in a simulator also shows why such models matter, since running hundreds of real test cycles would take far longer. The researchers think the approach could also apply to other electrochemical devices such as batteries, which this study did not test.",
+        "notMean": "Two hundred hours is short compared with the years an industrial electrolyzer runs, and the study covers one electrolyzer type at lab scale. The 60% figure measures voltage rise, not a measured increase in equipment lifetime or a cost saving. MIT's summary does not give hydrogen output figures beyond \"comparable.\" Li says software like this \"alone might still not be good enough to scale green hydrogen.\"",
+        "sources": [
+          {
+            "label": "Nature Chemical Engineering: \"Learning framework for degradation-aware dynamic control of water electrolyzers\"",
+            "url": "https://www.nature.com/articles/s44286-026-00478-w"
+          },
+          {
+            "label": "MIT News, December 22",
+            "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222"
+          }
+        ]
+      },
+      {
+        "id": "ny-data",
+        "tag": "Law and policy",
+        "headline": "New York will require AI developers to post summaries of their training data",
+        "happened": "On December 20, New York Governor Kathy Hochul announced she had signed two AI bills. The Training Data Transparency bill (A6578B/S6955A) requires developers of generative AI models to post online a high-level summary of the datasets used to build them. The Digital Content Provenance Act (S6954B/A6540E) requires AI providers to include metadata identifying AI-generated content. The governor's announcement does not give effective dates, penalties or a definition of which developers are covered.",
+        "science": "\"Training data\" is the large collection of text, images or other material a model learns patterns from. What goes in shapes what comes out: missing groups or languages can lead to uneven results, and copyrighted or private material can raise legal questions. The bill's sponsor, Assemblymember Alex Bores, compared the required summary to a nutrition label. A summary describes datasets in broad terms, such as their sources and types, rather than listing every item. The provenance law works like the California rules we described on December 22: information is attached to the file itself so tools can read where it came from.",
+        "matters": "Most people using an AI tool cannot see what it learned from. A public summary gives researchers, regulators and the public a starting point for questions about bias, privacy and permission to use creative work. It also adds to a growing set of state rules, so knowing what each one actually requires helps when reading claims that an AI product is \"transparent.\"",
+        "notMean": "A high-level summary will probably not let a writer or artist confirm whether one specific work was used; reporting on the signing notes the governor described it as a broad summary. Without published effective dates and enforcement details, it is not yet clear when summaries must appear or what happens if a developer does not post one. Disclosure describes the data; it does not by itself make a model fair, accurate or lawful.",
+        "sources": [
+          {
+            "label": "Office of the Governor of New York, December 20",
+            "url": "https://www.governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency"
+          },
+          {
+            "label": "FingerLakes1.com report, December 21",
+            "url": "https://www.fingerlakes1.com/2026/12/21/hochul-signs-new-york-laws-to-help-identify-deepfakes-and-disclose-ai-training-data/"
+          }
+        ]
+      },
+      {
+        "id": "ukhsa",
+        "tag": "Health research",
+        "headline": "UK health agency sets out where AI may and may not help with research reviews",
+        "happened": "On December 21, the UK Health Security Agency (UKHSA) published seven principles for its staff and partners on using AI in \"evidence synthesis,\" the careful process of finding, judging and combining studies to answer a public health question. The core rule is that AI can support expert judgement but does not replace it, and named human authors stay responsible for any errors.",
+        "science": "An evidence review moves through set stages: defining the question, writing a plan, searching databases, screening studies in or out, extracting data, judging study quality, combining results and reporting. UKHSA's guidance sorts AI use by stage. It allows AI to help with early exploration of a topic, to rank studies for screening (with the priority on not missing relevant ones), to help pull data from papers (with a person checking each item against the source) and to help edit text. It says AI should not judge study quality, combine findings, interpret results, or produce a review end to end. Teams must record which tools and versions they used, how they checked the output, and declare AI use and its limits in the published review. The guidance gives no numerical accuracy targets.",
+        "matters": "Reviews like these feed into public health advice, so an error can travel a long way. The principles give a concrete model that a school, library or small organization could borrow: decide in advance which steps AI may help with, check its work in proportion to the risk, and say openly where it was used. The rule that a tool tested once for one task should not be assumed to work for another applies to any AI use.",
+        "notMean": "This is internal guidance for one agency, not a law or a rule for other organizations. It does not rate any particular AI tool, and it does not say AI makes reviews faster or more accurate; it sets conditions for trying it. Permission to use AI for a step still depends on testing that the tool works for that task.",
+        "sources": [
+          {
+            "label": "UKHSA: principles for the responsible use of AI in evidence synthesis",
+            "url": "https://www.gov.uk/government/publications/responsible-use-of-artificial-intelligence-ai-in-evidence-synthesis-ukhsa-principles/ukhsa-principles-for-the-responsible-use-of-artificial-intelligence-ai-in-evidence-synthesis"
+          },
+          {
+            "label": "UKHSA: assessing whether AI tools are suitable for evidence synthesis",
+            "url": "https://www.gov.uk/government/publications/responsible-use-of-artificial-intelligence-ai-in-evidence-synthesis-ukhsa-principles/assessing-the-suitability-of-artificial-intelligence-tools-for-use-in-evidence-synthesis"
+          }
+        ]
+      }
+    ],
+    "takeaway": "An AI system acts on what it is given: a skill file, a scoring rule, a training set or a review plan. Asking what instructions and data a system received is often the quickest way to understand what it will do."
+  },
+  {
     "date": "2026-12-22",
     "title": "AI agents that drifted from their task, why \"anonymized\" search logs can still point to people, and California's next step on AI labels",
     "summary": "Three AI stories with the science explained: OpenAI's preliminary report on internal AI agents that drifted from their task, Google researchers' argument that the EU's rules for sharing search data leave people identifiable, and California's January deadline for large platforms to show AI content labels.",
